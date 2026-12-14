@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "digestsOfPayload zero-pads past the end of a short payload",
+  "claim": "Over the verbatim HashSig payload decoder (Statement/HashSignatures.lean:67-68 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - digestsOfPayload n bytes i = ofLittleEndianBytes 16 ((bytes.drop (16*i.val)).take 16)), we prove digestsOfPayload_apply_eq_zero_of_length_le: if bytes.length <= 16 * i.val then digestsOfPayload n bytes i = 0 - entries whose 16-byte chunk starts at or past the end of the input silently decode to the zero digest. The hypothesis is only a length bound, no exact-length assumption (unlike the Codec roundtrips). Corollary digestsOfPayload_nil_apply (empty input decodes to all zeros). Non-vacuity: empty and one-chunk payloads at i=1 decode to 0 by decide and by the theorem; sharpness shown by the entry below the bound (1 :: replicate 15 0 at i=0) being != 0.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for short-input/drop-past-end decoder behaviour - 0 hits (all Codec laws are exact-length roundtrips); 565-slug census - 0 hits; fresh research tree grep incl. dressed forms (!= 0 / isSome / eq-some twins) - 0 hits (research uses are exact-chunk only). Proposed slug leanvm-digestsofpayload-short-zero checked free. Key kills inventoried: trailing-LE invariance (m1 leN-append + leB_leN), layerSignatureOffset byte counts (b5/b0 decide theorems), address lengths, BE position laws, nodePayload/digit/layerHeight laws - named or inline upstream.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/HashSignatures.lean @ b813e679: digestsOfPayload (:67-68), digestsPayload (:60-62), ofLittleEndianBytes/littleEndianBytes (Common/Codec.lean); exact-length roundtrips in Common/Codec.lean and both scheme Codec files",
+      "relationship": "Upstream defines the payload decoder and proves the length/roundtrip law only under exact-length hypotheses. This contribution proves the short-input behaviour (chunk starting at or past the end yields 0) with only a length bound - the silent zero-padding the Codec coverage omits."
+    },
+    {
+      "reference": "leanVM LeanXmss/Codec.lean + Sphincs/Codec.lean @ b813e679 (every length and both roundtrip directions under exact-length hypotheses)",
+      "relationship": "Inventoried first: both scheme Codec files and Common/Codec.lean fully cover their length/roundtrip laws. Disjoint from the short-input HashSignatures fragment claimed here; no shared proof."
+    }
+  ],
+  "research_direction": "Hash-signature payload conformance: short-input zero-padding law for digestsOfPayload.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full inventories of LeanXmss/Codec, Sphincs/Codec and Common/Codec (all length + both roundtrips exact-length covered; kills listed in candidate-n26), then HashSignatures.lean fallback (uncovered short-input fragment); pinned formal grep for short-input zero behaviour (0 hits); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-digestsofpayload-short-zero.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-digestsofpayload-short-zero.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed littleEndianBytes/ofLittleEndianBytes/digestsPayload/digestsOfPayload from the pinned definitions, proved the short-input zero law from List.length_drop and ofLittleEndianBytes_empty, added sharpness decide examples, and ran the Codec/HashSignatures dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the HashSig payload decoder fragment at the stated pin (16-byte digest width fixed; BitVec 128 digestBits as upstream): no claim about scheme Codec roundtrips (upstream-named) or trailing-byte invariance (killed by m1 leN-append). Backup candidates (digestsPayload_succ, digestsOfPayload_succ_apply) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
