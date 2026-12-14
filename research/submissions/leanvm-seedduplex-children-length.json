@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "SeedDuplex children length: (children D r y).length = n - 1",
+  "claim": "Over the children definition of Common/Duplex/Calls.lean:142-143 @ b813e6792f81be77b6b6bef8baae539a0426fe48 (D.next abstracted as next; filter form verbatim), we prove children_length: (children next r y).length = n - 1 for all next/r/y, via the helper filter_finRange_val_ne_zero_length (the nonzero-index filter of finRange n has length n-1, by finRange_succ induction). Non-vacuity: concrete n=4 children list [(106,(7,1)),(107,(7,2)),(108,(7,3))] and n=1 length 0, both by decide. No upstream theorem connects children length to n-1 (neighbours plan_children_lengths/length_children_le/filter_finRange_lt are different definitions/predicates).",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for SeedDuplex.children_length / qualified name - 0 hits; 565-slug census - 0 hits; fresh 596-submission research tree - 0 hits (one bare-name collision in an unrelated WirePhase artifact, checked and disjoint). Proposed slug leanvm-seedduplex-children-length is free. Sponge.lean assessed: every pure def already named in-file (fallback not needed).",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Duplex/Calls.lean @ b813e679: children def (:142-143), plan_children_lengths, length_children_le, filter_finRange_lt; branchIdx tail form",
+      "relationship": "Upstream proves lengths for planning/branch-index forms but never for the filter-form children list itself. This contribution proves the exact length n-1 for children via a finRange filter induction - the bridge between the two forms is absent upstream."
+    },
+    {
+      "reference": "leanVM Common/Sponge.lean @ b813e679 (every pure definition already named in-file)",
+      "relationship": "Inventoried as the fallback surface and excluded: no unnamed pure property remained to claim. Disjoint from children_length."
+    }
+  ],
+  "research_direction": "Duplex call-plan conformance: exact child count for SeedDuplex children lists.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full definition inventory of Duplex/Calls (1971 lines) at the pin plus Sponge fallback assessment; pinned-tree grep for children_length (0 hits for the qualified statement); 565-slug census (0 hits); fresh 596-submission research tree grep (0 hits; one bare-name WirePhase collision disjoint)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-seedduplex-children-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-seedduplex-children-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed children with next abstracted, proved the finRange filter-length helper by induction and the children length law, added concrete decide examples, and ran the dedup searches above including the Sponge fallback rejection. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Abstraction disclosed: D.next is abstracted as an arbitrary next function (the length law is independent of next, which is exactly the point), and only the pure children/filter fragment is claimed - no duplex state-machine semantics. Backup candidates (efflab_first over a minimal state fragment, cap_build) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
