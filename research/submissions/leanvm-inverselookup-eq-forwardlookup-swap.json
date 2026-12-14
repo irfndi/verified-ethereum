@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "inverseLookup equals forwardLookup on swapped pairs",
+  "claim": "Over the verbatim forwardLookup/inverseLookup definitions (Statement/RandomPermutation.lean:43-49 @ b813e6792f81be77b6b6bef8baae539a0426fe48), we prove inverseLookup_eq_forwardLookup_map_swap: inverseLookup E y = forwardLookup (E.map Prod.swap) y for every entry list E and target y, plus the companion forwardLookup_eq_inverseLookup_map_swap. Included corollaries: forwardLookup_append_or / inverseLookup_append_or (earlier log shadows appended log; fallthrough otherwise), with decide non-vacuity examples on [(1,2),(3,4)] (y=4 -> some 3 both sides; y=9 -> none both sides). No upstream theorem states the swap law.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for inverseLookup/forwardLookup swap laws - 0 hits (incl. downstream Sponge/Main/Lanes laws, which cover soundness/none/unique forms only); 565-slug census - 0 hits; fresh 597-submission research tree - 0 hits (only prose 'swapped log'). Proposed slug leanvm-inverselookup-eq-forwardlookup-swap is free. Killed neighbours inventoried: lookup soundness/none (Sponge:50-99), unique/*_all (Indiff/Main), Equiv relabels (Lanes), QueryCostAtMost algebra (N11).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/RandomPermutation.lean @ b813e679: forwardLookup/inverseLookup defs (:43-49); downstream Sponge.lean:50-99 soundness/none laws, Indiff/Main unique forms",
+      "relationship": "Upstream proves correctness (soundness, miss-exactness, uniqueness) of the lookups but never relates inverseLookup to forwardLookup on swapped entries. This contribution proves the exact swap conjugation plus append-shadowing corollaries on the verbatim definitions."
+    },
+    {
+      "reference": "leanVM Statement/Lemmas/FieldModulus.lean @ b813e679 (BF64/Mathlib trace content)",
+      "relationship": "Inventoried and excluded: content is Mathlib/BF64-heavy with no core-transcribable pure fragment claimed here (only a Nat traceIter skeleton backup in recon, excluded from this bundle). Disjoint definitions."
+    }
+  ],
+  "research_direction": "Random-permutation lookup conformance: swap conjugation between forward and inverse lookups.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of FieldModulus and RandomPermutation at the pin (FieldModulus BF64/Mathlib killed; RandomPermutation pure fragments uncovered); pinned-tree grep for swap laws incl. downstream Sponge/Main/Lanes (0 hits); 565-slug census (0 hits); fresh 597-submission research tree grep (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-inverselookup-eq-forwardlookup-swap.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-inverselookup-eq-forwardlookup-swap.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed forwardLookup/inverseLookup verbatim, proved the swap conjugation and append-shadowing laws by list induction, added decide hit/miss examples, and ran the dedup searches above including FieldModulus rejection. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the pure list-lookup fragments at the stated pin: no claim about the monadic uniformAvoiding/lazyRandomPermutation sampling fragments or FieldModulus trace content. Backup candidates (traceIterNat_add_acc Nat shadow, permutationCallCost rfl evals) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
