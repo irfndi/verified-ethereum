@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "blockForm terms length bound: <= 1 + sum of coordinate lengths",
+  "claim": "Over the Nat-shadow transcription of blockForm (Statement/Verifier/Bus.lean:150-153 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - addTerm/addScaled/const verbatim, BusBlock read only through its coordinates field), we prove blockForm_terms_length_le: (blockForm block w beta).terms.length <= 1 + (coordinates.map terms-length).sum, via addTermNat_length_le (the N16 length territory, used unclaimed), addScaledNat_length_le/addScaled_terms_length_le and a foldl induction. Non-vacuity by decide: bound attained (4 = 1+3 with distinct keys), merge branch keeps length 1, empty coordinates give the const term. Upstream names only evaluation/degree laws (evaluate_blockForm, deg2_blockForm).",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for blockForm terms-length laws - 0 hits (evaluation/degree only); 565-slug census - 0 hits; fresh 598-submission research tree - 0 hits for the name/slug (research covers blockForm evaluation + empty case only). Proposed slug leanvm-blockform-terms-length-bound checked free. Both RingSwitch and Bus are heavily mined otherwise (frobenius/ringPsi/ringCoefficients/ringTarget/ringWeight, gkrLayers, fingerprints, accumulateSide, tableWeights, sumcheck decompositions - all slug-owned, inventoried and excluded).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Verifier/Bus.lean @ b813e679: blockForm def (:150-153) with evaluate_blockForm/deg2_blockForm; fresh research tree blockForm evaluation + empty-case lemmas",
+      "relationship": "Upstream and research prove what blockForm evaluates to and its degree, never a cardinality bound on its term list. This contribution proves the exact ≤ 1 + sum-of-coordinate-lengths bound by fold induction over the zipIdx/sideWeights fold - statement and proof absent everywhere (grep-verified)."
+    },
+    {
+      "reference": "Credited leanvm-addterm-length-dichotomy (N16, this pipeline) + slug-owned RingSwitch/Bus packages (frobenius8/ringPsi/gkrLayers/fingerprints/tableWeights)",
+      "relationship": "N16 owns the addTerm length dichotomy (used here only as an unclaimed ≤ helper); the RingSwitch/Bus interface packages are slug-owned and inventoried/excluded. Disjoint statements; no shared claimed proof."
+    }
+  ],
+  "research_direction": "Bus block-form conformance: cardinality bound for blockForm term lists.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full RingSwitch+Bus inventories at the pin (interface-exact packages kill the frobenius/ringPsi/ringCoefficients/ringTarget/ringWeight/gkrLayers/fingerprints/accumulateSide/tableWeights/sumcheck surfaces); pinned-tree grep for blockForm length (0 hits); 565-slug census (0 hits); fresh 598-submission tree grep (evaluation/empty-case only, length bound absent)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-blockform-terms-length-bound.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-blockform-terms-length-bound.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed blockForm/addScaled/addTerm/const as Nat shadows (BusBlock read only via coordinates), proved the fold length bound by induction, added decide attainment/merge/empty examples, and ran the RingSwitch+Bus dedup inventories above. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Nat-shadow transcription disclosed: coefficients are plain Nat (upstream field elements abstracted away), BusBlock is read only through its coordinates field, and only the terms-length bound is claimed - no evaluation/degree claim. Backup candidates (ringTargetNat_nil_g/f RingSwitch Nat shadow) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
