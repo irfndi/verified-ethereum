@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "WHIR subspaceRootsAux emits min fuel layer-length roots",
+  "claim": "For the square-and-shift loop subspaceRootsAux (Statement/Verifier/Whir.lean L73-78 @ b813e6792f81be77b6b6bef8baae539a0426fe48), transcribed with the field K and its operations abstracted as parameters (the counting law is field-independent), we prove subspaceRootsAux_length: for every fuel n, starting root last and layer, (subspaceRootsAux n last layer).length = min n layer.length. Proof by pattern induction on fuel with the fragment's own equation lemmas and omega. Upstream proves a prefix law for a specific layer and a closed form for the specific range layer; no general length law for arbitrary fuel/layer exists at the pin.",
+  "novelty": "Searches on 2026-12-14: pinned-tree grep for a subspaceRootsAux length theorem finds only a hypothesis use (no statement); 565-slug census and local research-branch tree grep find no subspaceRootsAux_length claim (nearest neighbours are specific corollaries: final-query-distance clause for subspaceRoots mu having mu+1 entries, and open PR #1086 on specific subspaceRoots/subspaceAt lengths - neither states the general aux law). Jackpot ve-leanvm-whir-novel-fold-algebra clauses contain no aux length statement, and this bundle touches none of foldRow/novelEval/novelBasis.",
+  "prior_art": [
+    {
+      "reference": "leanVM Guest/B1/Whir/Vanish.lean @ b813e679: subspaceRootsAux_prefix; Verifier closed form verifier_subspaceRoots_eq",
+      "relationship": "Upstream prefix law for a specific layer and closed form for the specific range layer. This contribution adds the general length law for arbitrary fuel/last/layer, from which length corollaries follow but which is itself unstated upstream."
+    },
+    {
+      "reference": "Credited leanvm-whir-final-query-distance-exact (clause 1) and open PR #1086 subspaceRoots lengths",
+      "relationship": "Specific instantiations/corollaries about subspaceRoots lengths (mu+1 entries). Disclosed here as nearest neighbours; the general subspaceRootsAux length law for arbitrary fuel and layer is not stated in either."
+    }
+  ],
+  "research_direction": "WHIR verifier loop invariants: general length law for the subspaceRootsAux square-and-shift loop.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: pinned leanVM tree grep for subspaceRootsAux length theorems (only a hypothesis hit; prefix/closed-form neighbours identified); 565-slug census plus local research-branch tree grep (no subspaceRootsAux_length claim); jackpot clause check (ve-leanvm-whir-novel-fold-algebra clauses 1-6 contain no aux length). Rejected mined neighbours inventoried in the recon notes (extRow length upstream, novelBasis min-length frontier clause, subspaceAt jackpot clause, foldRounds upstream spec)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-subspace-roots-aux-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-whir-subspace-roots-aux-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed subspaceRootsAux from the pinned Whir.lean with K/add/mul abstracted, proved subspaceRootsAux_length by pattern induction on fuel (simp with the fragment's own equations + omega), and ran the dedup searches above including mined-neighbour rejections. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "The bundle abstracts the field K and its operations (add/mul parameters): the counting law is field-independent and instantiates to concrete K by supplying its operations, but no field-specific arithmetic (squaring/shift values) is claimed. Only the length law is proved - not the prefix law, root values, or any WHIR soundness property. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
