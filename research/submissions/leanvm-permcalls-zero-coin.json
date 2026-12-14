@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "permCallsH is zero exactly on coin queries",
+  "claim": "Over the verbatim transcription of Common.permCallsH (Common/HashOracle.lean:32-35 @ b813e6792f81be77b6b6bef8baae539a0426fe48) on the concrete KSpecH.Domain sum Nat (+) (List UInt8 (+) PermutationQuery KeccakState), we prove permCallsH_eq_zero_iff: permCallsH d = 0 <-> exists n, d = .inl n - the zero-cost queries of the hash-oracle model are exactly the coin queries. The hash arm is positive via length/136+1 and the permutation arm is exactly 1. Non-vacuity: coin arm returns 0 (both iff directions), empty hash input and 135 bytes cost 1, 136 bytes cost 2 (rate boundary both sides), permutation arm costs 1 != 0.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for permCallsH laws - 0 named theorems (only an inline simp/omega step in PiOnly); 565-slug census - 0 hits; fresh research tree grep incl. dressed forms (!= 0 / 0 < ...) - 0 hits. Proposed slug leanvm-permcalls-zero-coin: 0 hits. Load-bearing kills: the = 1 <-> length < 136 form is covered in substance by fresh leanvm-keccak-permutation-count (excluded); UniformBytes fully theorem-covered in-file (card_bytes/probEvent_uniformBytes_le); DigestBytes surface covered by toBytes_toList/pairBytes_toBytes/digestOfBytes_toBytes/toBytes_injective/digestBytes_length.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/HashOracle.lean @ b813e679: permCallsH def (:32-35), KSpecH.Domain (:28); PiOnly.lean inline simp/omega use of the hash arm",
+      "relationship": "Upstream defines the three-arm permutation-call cost of hash-oracle queries and uses the hash arm inline in PiOnly, but states no characterisation of its zero set. This contribution proves the exact zero-cost characterisation (iff coin arm) by case split on the domain sum - statement 0-hit upstream, in slugs and in the fresh tree."
+    },
+    {
+      "reference": "Fresh slug leanvm-keccak-permutation-count (n/136+1 exact count and boundary forms)",
+      "relationship": "Owns the Keccak block-count arithmetic (including the =1 iff length<136 reading) - inventoried as a load-bearing kill and excluded from this bundle. Disjoint statement: zero-cost queries are coin queries, not the block count."
+    }
+  ],
+  "research_direction": "Hash-oracle cost conformance: exact zero-cost query characterisation for permCallsH.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of UniformBytes (fully theorem-covered in-file: card_bytes, probEvent_uniformBytes_le), DigestBytes (surface covered by toBytes_toList/pairBytes_toBytes/digestOfBytes_toBytes/toBytes_injective/toBytes_eq_toRpm/digestBytes_length) and HashOracle (permCallsH uncovered) at the pin; pinned formal grep for permCallsH laws (0 named); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-permcalls-zero-coin.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-permcalls-zero-coin.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed KSpecH.Domain/permCallsH verbatim (third arm PermutationQuery KeccakState per RandomPermutation.lean:31-36), proved the zero-cost iff by case split on the domain sum, added decide boundary examples, and ran the UniformBytes/DigestBytes/HashOracle dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed KSpecH.Domain/permCallsH fragment at the stated pin: PermutationQuery is the forward/inverse inductive from RandomPermutation.lean:31-33 and OracleSpec domains are read off as Sums (disclosed in the bundle header); no claim about Distribution/coalgebra laws of the oracle. Backup candidates (hash-arm monotonicity/positivity/bound) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
