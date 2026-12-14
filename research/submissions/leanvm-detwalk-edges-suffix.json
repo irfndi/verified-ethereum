@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "detWalk output edges are fresh edges followed by the initial edges",
+  "claim": "Over the verbatim Common.detWalk transcription (Common/Indiff/Support.lean:121-130 @ b813e6792f81be77b6b6bef8baae539a0426fe48; rxor/absorb/forwardLookup from Defs:43-46 and RandomPermutation:43-45 at Nat), we prove detWalk_edges_suffix: for every used/vf/pre/s/A/bs/us there exists L with (detWalk used vf pre s A bs us).2 = L ++ A and L.length <= bs.length - the walk's output edge list is fresh edges (at most one per block) followed by the initial edges A, so the initial edges survive as a suffix with multiplicity. Corollary detWalk_edges_length_bounds: A.length <= out.length <= A.length + bs.length. Non-vacuity by decide: none-branch grows edges 0->2 (upper bound attained), some-branch keeps edges unchanged (lower bound attained), used-branch draws from us, unused-branch from vf.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for detWalk length/suffix laws - 0 hits (pinned detWalk_spec at Indiff/Main:1157 is membership-only; adjacent +1 laws visImpl_false_support/flag_size_le are other steps); 565-slug census - 0 hits (detwalk/oraclecalls/indiff all 0); fresh research tree - 0 hits for detWalk/oracleCallsB/advEmbed/ValPt incl. dressed forms (=0/!=0/isSome/!=none, suffix and edges.*length). Proposed slug leanvm-detwalk-edges-suffix checked free. Game2 routing identity killed: toOne_advEmbed exists at lean_da SimWorld:1858.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Indiff/Support.lean @ b813e679: detWalk def (:121-130); Indiff/Main:1157 detWalk_spec (membership only); visImpl_false_support / flag_size_le (+1 laws for other steps)",
+      "relationship": "Upstream proves only membership of initial edges in the walk output. This contribution proves the stronger structural suffix law (with multiplicity) and the exact length window, by induction on the block list generalising pre/s/A/us - statement and proof absent upstream (grep-verified)."
+    },
+    {
+      "reference": "leanVM Common/Game2.lean @ b813e679: toOne routing tags (:46-51); lean_da SimWorld:1858 toOne_advEmbed (toOne o advEmbed = id)",
+      "relationship": "Adjacent routing identity already named upstream (killed, excluded). Disjoint from the detWalk suffix law; no shared proof."
+    }
+  ],
+  "research_direction": "Indiff support conformance: structural suffix law for the deterministic walk's edge log.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Common/Signature, Game2 and Indiff/Support at the pin (Game2 routing identity killed by toOne_advEmbed; oracleCallsB and toOneRoute fiber ranked backups); pinned formal grep for detWalk length/suffix laws (0 hits; membership-only spec found); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-detwalk-edges-suffix.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-detwalk-edges-suffix.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound] (the corollary also uses Classical.choice, allowed under Policy v7)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed rxor/absorb/forwardLookup/detWalk verbatim at Nat, proved the suffix law by induction on bs generalising pre/s/A/us, derived the length-bounds corollary, added decide examples covering all four walk branches, and ran the Signature/Game2/Support dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed detWalk fragment at the stated pin (Dg=E=C=Nat per the bundle header; the walk branches and forwardLookup verbatim): no claim about oracleCallsB or toOne routing (backups, excluded from this bundle). The suffix law is with multiplicity (L may repeat edges from fresh steps; the initial list A appears as a literal suffix). Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
