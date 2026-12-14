@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "replay records at most one edge per transcript entry",
+  "claim": "Over the verbatim replay/replayStep transcription (Common/Defs.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48; St=(Nat*Nat)*Nat, replayStep/replay arms verbatim, lookups transcribed, unpad parameterised), we prove replay_edges_length_le: (replay iv log).edges.length <= log.length - the replayed simulator state has at most one recorded edge per transcript entry, plus companion replay_chains_length_le: (replay iv log).chains.length <= log.length + 1. Proof via the one-step bounds (replayStep_edges_length_le_one / replayStep_chains_length_le_one) and foldl_replayStep_length_bounds. Non-vacuity by decide: two fresh inverse entries record two edges (bound attained), one fresh rooted forward entry gives chains length 2, recorded forward entry adds nothing, empty log gives 0 edges and 1 chain.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree regex census for replay length/budget theorems - 0 hits (neighbours disclosed: membership-only mem_replayStep_edges, forward-only replayStep_fwd_cases at Bound:899, budgets for other machines vsize_visF/bookSize); 565-slug census - 0 hits; fresh research tree (607 submissions, 1214 files) - 0 hits (3 replayStep hits define an unrelated Merkle step); dressed forms swept. Proposed slug leanvm-replay-edges-length checked free. Games.lean surface (queryCost/prefixesOf/knownC/usedPath/visInv) mostly monadic/covered; Defs.lean absorb/blockTo/keccakPadBytes/toBlocks/chainOf/knownC/usedPath/prefixesOf/permCallsB laws all killed upstream.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Defs.lean @ b813e679: replay/replayStep defs; Common/Indiff/Bound:899 replayStep_fwd_cases (forward-only); mem_replayStep_edges (membership); vsize_visF / bookSize (budgets for other machines)",
+      "relationship": "Upstream states forward-only cases, membership and unrelated machine budgets, but no cardinality bound on the replayed edge/chains logs. This contribution proves the per-step and foldl length bounds and the replay_edges_length_le / replay_chains_length_le corollaries - statement and proof absent upstream (grep-verified)."
+    },
+    {
+      "reference": "Fresh research tree: replayStep-related artifacts (unrelated Merkle step definitions)",
+      "relationship": "Name collision only (a Merkle replayStep); inspected and disjoint. No replay length/budget clause exists in the fresh tree (0 hits incl. dressed forms)."
+    }
+  ],
+  "research_direction": "Simulator replay conformance: edge/chain log cardinality budget for replay.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full inventories of Indiff/Games (plain fragments queryCost/prefixesOf/knownC/usedPath/visInv/fwdOut/invOut/hashOut; rest monadic/covered) and Defs (absorb/blockTo/keccakPadBytes/toBlocks/chainOf/knownC/usedPath/prefixesOf/permCallsB killed); pinned formal regex census for replay budget theorems (0 hits); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits; Merkle replayStep collision disjoint)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-replay-edges-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-replay-edges-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows [propext, Classical.choice, Quot.sound] (within Policy v7)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed rxor/absorb/blockTo/forwardLookup/inverseLookup/chainOf/replayStep/replay at St=(Nat*Nat)*Nat, proved the one-step edge/chain length bounds and the foldl induction, derived the replay bounds, added decide attainment examples, and ran the Games/Defs dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed replay/replayStep fragment at the stated pin (St shadowed to (Nat*Nat)*Nat, unpad parameterised): no claim about simPaths/pathsOf/replayStep_inverse_cases/prefixesOf/queryCost (backups, excluded from this bundle). The edge bound counts fresh inverse-arm edges at most one per transcript entry; chains bound includes the initial chain (+1). Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
