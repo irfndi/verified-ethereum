@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "HashSig.Message.ofBytes? rejects exactly non-32-byte lists",
+  "claim": "Over the verbatim KnownAnswers decoders (Common/KnownAnswers.lean:13-18 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - vector? and HashSig.Message.ofBytes?, with the Message structure from HashSignatures.lean:50-52), we prove message_ofBytes?_eq_none_iff: HashSig.Message.ofBytes? bs = none <-> bs.length != 32, for every byte list bs. The proof goes through the generic helper vector?_eq_none_iff (upstream vector? is private; helper, not headline). Non-vacuity: List.replicate 32 0 is accepted (both theorem directions), [] and 31-byte lists are rejected. KnownAnswers.lean contains zero theorems in-file; no length/none/isSome characterisation exists anywhere in the pinned tree, 565 slugs, or the fresh research tree incl. dressed forms.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for KnownAnswers decoder laws - 0 theorems in-file, no length/none/isSome characterisation (only CLI uses); 565-slug census - 0 hits; fresh research tree incl. dressed forms (!= none / isSome) - 0 hits. Proposed slug leanvm-message-ofbytes-none-length: 0 hits. Neighbours are different defs (takeDigestBack; PiOnly /136 count killed by upstream _inv + fresh leanvm-keccak-permutation-count; LoopWalk laws all named upstream and ENNReal-valued).",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/KnownAnswers.lean @ b813e679: vector? (private), HashSig.Message.ofBytes?, LeanXmss/Sphincs wrapper decoders (:13-42)",
+      "relationship": "Upstream defines the byte decoders with zero theorems in the file; no statement about when they return none exists. This contribution proves the exact length characterisation of the Message decoder via a generic length helper (statement 0-hit across pinned tree, slugs and fresh tree)."
+    },
+    {
+      "reference": "leanVM Statement/HashSignatures.lean:50-52 (Message structure); fresh slug leanvm-keccak-permutation-count (PiOnly count)",
+      "relationship": "Message structure transcribed verbatim as the decoder's target. The PiOnly length/136+1 fragment is covered in substance by the upstream _inv theorem and the fresh Keccak-count slug - inventoried and excluded; disjoint definitions."
+    }
+  ],
+  "research_direction": "Hash-signature decoder conformance: exact acceptance length of the Message byte decoder.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventory of KnownAnswers.lean (7 plain List/Vector decoders, zero theorems in-file), LoopWalk.lean (all walk/reach/back/sum laws named upstream, ENNReal-valued) and PiOnly.lean (Nat fragment killed by upstream _inv + fresh slug) at the pin; pinned formal grep for decoder characterisations (0 hits); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-message-ofbytes-none-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-message-ofbytes-none-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed vector?/Message.ofBytes?/Message verbatim from the pinned definitions, proved the generic length helper and the Message decoder characterisation by dependent-if case split, added accepted/rejected decide examples, and ran the KnownAnswers/LoopWalk/PiOnly dedup searches incl. dressed-form checks. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the KnownAnswers Message decoder (and its vector? helper) at the stated pin: the signature-wrapper instances (LeanXmss/Sphincs, symbolic signatureByteCount) are the same proof shape and deliberately excluded from this bundle (separate submission if any), and the LoopWalk/PiOnly surfaces are excluded as upstream-named/count-killed. The isSome readings are included only as corollary readings of the same characterisation, not separate claims. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
