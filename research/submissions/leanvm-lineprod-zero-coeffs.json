@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "lineProd at h=0 is [t[2b], t[2b] + t[2b+1]]",
+  "claim": "Over the GKR line product at Nat (Prover/Gkr.lean:53-57 with mulLine/addCoeffs/scaleCoeffs from Mle.lean:42-57 transcribed verbatim @ b813e6792f81be77b6b6bef8baae539a0426fe48 - lineProd h t b folds Nat.fold (2^h) mulLine steps starting from [1]), we prove lineProd_zero: lineProd 0 t b = [t.getD (2*b) 0, t.getD (2*b) 0 + t.getD (2*b + 1) 0] - at h=0 the line product is the single line with exact coefficient list [t[2b], t[2b]+t[2b+1]], getD defaults included. Non-vacuity: [3,4],b=0 -> [3,7]; [3,4,5,6],b=1 -> [5,11]; [3,4],b=1 -> [0,0]; [],b=0 -> [0,0] (defaults fire).",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for lineProd h=0/h=1 list forms - 0 hits (only generic length_lineProd/polyEval_lineProd at Assemble.lean:397/401); 565-slug census - 0 hits; fresh research tree headlines AND auxiliary bundle contents - 0 hits for the h=0/h=1 list form (nearest: forall-h length/eval upstream, h=2-only list form in a stable-bus aux bundle). Proposed slug leanvm-lineprod-zero-coeffs checked free. Load-bearing kills: foldStride size/entry covered by aux fs_size/fs_getD in leanvm-honest-bus-gkr-prover-complete; gkrFold projections (gkrFold_def/gkrFold_foldl); Ntt plain surface fully covered (size_vanRow/size_nttStage/size_ntt_go/hatAt_eq + fresh butterfly 15-clause result).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Gkr.lean @ b813e679: lineProd def (:53-57); Assemble.lean:397/401 length_lineProd and polyEval_lineProd (forall h)",
+      "relationship": "Upstream proves forall-h length and evaluation laws for lineProd but never the exact coefficient list at h=0. This contribution evaluates the single fold step to the exact two-coefficient line (with getD defaults) - statement 0-hit pinned, slugs and fresh tree."
+    },
+    {
+      "reference": "Fresh research tree: leanvm-honest-bus-gkr-prover-complete (aux fs_size/fs_getD, gkrFold_def/gkrFold_foldl), fresh butterfly 15-clause NTT slug, stable-bus h=2 line form",
+      "relationship": "Adjacent GKR fold/NTT packages credited in the fresh tree (including auxiliary bundle contents, checked by content not headline); the h=2-only line form is a different height. Disjoint from the h=0 exact coefficient law; no shared proof."
+    }
+  ],
+  "research_direction": "GKR line-product conformance: exact h=0 coefficient list of lineProd.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Prover/Gkr and Prover/Ntt at the pin (Ntt plain surface fully covered upstream + fresh 15-clause butterfly slug; only where-aux nttStageAt ranked backup; foldStride/gkrFold killed via fresh aux bundle contents); pinned formal grep for lineProd h=0 list form (0 hits); 565-slug census (0 hits); fresh research tree headlines + aux bundle scan (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-lineprod-zero-coeffs.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-lineprod-zero-coeffs.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed addCoeffs/scaleCoeffs/mulLine/lineProd verbatim at Nat, proved the h=0 coefficient law by unfolding the single Nat.fold step and simplifying mulLine, added decide/theorem examples, and ran the Gkr/Ntt dedup searches including auxiliary fresh-bundle contents. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Nat-shadow transcription disclosed (upstream coefficients are field elements; the h=0 law uses only the fold step and mulLine/addCoeffs definitions, identical on the carrier): no claim about h>=1 general coefficients or the backups (lineProdNat_zero_of_ge, nttStageAtNat_length), excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
