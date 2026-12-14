@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "codeCount symmetry: count(s) = count((k-1)*n - s)",
+  "claim": "Over the digit-word enumeration transcription of codeCount (Common/Codeword.lean:96 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - words of n digits below k counted by digit sum s), we prove codeCount_symm: s <= (k-1)*n -> codeCount k n s = codeCount k n ((k-1)*n - s), by the head-digit recurrence plus complement-sum reindexing (d <-> k-1-d). Corollaries: codeCount_eq_zero_of_gt (named form of the upstream local bound at Codeword:108-113), codeCount_zero, codeCount_one, with decide examples (codeCount 4 3 5 = 12, symmetric to s=4). At LeanXmss parameters the count at s=133 equals the count at s=59. No upstream theorem states this symmetry.",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for codeCount symmetry/complement laws - 0 hits (upstream has weight_pow/sum_word_pow/digit_of_sum only); 565-slug census - 0 hits; fresh 595-submission research tree - 0 hits. Proposed slug leanvm-codecount-symmetry is free. Transfer theorems all in-file and Linear theorems ENNReal/in-file (Nat shadow trivial) - inventoried and excluded.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Codeword.lean @ b813e679: codeCount definition (Finset filter card), weight_pow, sum_word_pow, digit_of_sum, local hle bound at :108-113",
+      "relationship": "Upstream defines codeCount and uses a local upper bound inline, but states no symmetry/complement law and no named zero/monotonicity evaluations. This contribution proves the symmetry by recurrence + complement reindexing on the enumeration transcription (deviation disclosed in limitations), and names the zero/one evaluations."
+    },
+    {
+      "reference": "leanVM Common/Transfer.lean + Linear.lean @ b813e679 (all theorems in-file / ENNReal)",
+      "relationship": "Inventoried and excluded as off-scope for this bundle: Transfer laws are named upstream; Linear is ENNReal-valued with the Nat shadow trivial (two_pow_mul_inv_pow already reproved in a research artifact). No shared proof."
+    }
+  ],
+  "research_direction": "Codeword counting conformance: complement symmetry of digit-sum word counts.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Transfer/Codeword/Linear at the pin (Transfer all in-file; Linear ENNReal/in-file; Codeword gaps identified); pinned-tree grep for codeCount symmetry (0 hits); 565-slug census (0 hits); fresh 595-submission research tree grep (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-codecount-symmetry.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-codecount-symmetry.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed codeCount as a digit-word list enumeration, proved the head-digit recurrence, complement reindexing and symmetry by induction on n, added zero/one evaluations and decide examples, and ran the dedup searches above including Transfer/Linear rejection. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Transcription deviation disclosed: upstream codeCount is a Finset filter/card over (Fin n -> Fin k) (Finset absent in core-only scope), transcribed here as enumeration of digit lists of length n over range k; the equivalence of the two counts (the evident list/function bijection) is not proved in-bundle, so the symmetry is proved for the enumeration transcription whose recurrence mirrors the Finset definition. Backup candidates (digit_of_sum_ge boundary, Transfer logAppend_length fragment) are excluded. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
