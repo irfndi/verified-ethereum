@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "tableColumnClaims emits one claim per zipped row entry",
+  "claim": "For the pure constructor tableColumnClaims (Statement/Verifier/Lib.lean L51-53 @ b813e6792f81be77b6b6bef8baae539a0426fe48; globalColumnBases abstracted as the parameter bases, element type E abstracted, ColumnClaim transcribed with its three fields), we prove tableColumnClaims_length: (tableColumnClaims bases evaluations).length = ((bases.zip evaluations).map (fun p => p.2.2.length)).sum for arbitrary bases/evaluations, zip truncation included. Proof by induction/simp with the fragment's own equations. No upstream length theorem for this constructor exists at the pin (neighbours: tableClaims_range range-form equality under rows.length = tables.length, and tableClaims_lt column bound).",
+  "novelty": "Searches on 2026-12-14: pinned-tree grep for a tableColumnClaims length theorem - 0 hits in formal/; 565-slug census and local research-branch tree grep - no tableColumnClaims_length claim (both name orders re-grepped, 0 hits). Nearest disclosed neighbour: credited leanvm-table-column-claims-ordered-injective covers length only in the correctly-shaped regime (column projection = range' _ tableWidths.sum); the general zip-truncation length law for arbitrary bases/evaluations is unstated there and upstream. Jackpot-adjacent areas (WHIR query tables, grindingBits zero-iff, guest-claims bridge) were inventoried and avoided.",
+  "prior_art": [
+    {
+      "reference": "leanVM pinned tree @ b813e679: tableClaims_range, tableClaims_lt (Statement/Verifier/Lib.lean neighbours)",
+      "relationship": "Upstream states a range-form equality under rows.length = tables.length and a column bound, but no general length law for tableColumnClaims with arbitrary (possibly mismatched) bases/evaluations. This contribution proves that general law."
+    },
+    {
+      "reference": "Credited leanvm-table-column-claims-ordered-injective submission (research branch)",
+      "relationship": "Covers ordered-injectivity and length only in the correctly-shaped regime (column projection = range' _ tableWidths.sum). The unconditional zip-length identity proved here is a different, more general statement; disclosed as the nearest neighbour."
+    }
+  ],
+  "research_direction": "Verifier claim-construction conformance: general length law for tableColumnClaims.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: pinned formal tree grep for tableColumnClaims length statements (0 hits; neighbours tableClaims_range/tableClaims_lt identified by name); 565-slug census (no tableColumnClaims_length slug); local research-branch tree grep for both name orders (0 hits). Killed neighbours documented in recon: securityBits=125 credited clause, versionTag length upstream, ladder geometry upstream+slugs, announcedLayout stack bound upstream, public-input 2-list credited, step-7 length upstream map version, WHIR query tables (67 slugs, mined)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-tablecolumnclaims-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-tablecolumnclaims-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed tableColumnClaims from the pinned Lib.lean (globalColumnBases abstracted as bases, element type abstracted), proved tableColumnClaims_length by induction/simp/omega over the zipped pairs, and ran the dedup searches above including mined-neighbour rejections. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Abstractions disclosed: globalColumnBases is a parameter (the law holds for every bases list, so it instantiates to the concrete global list), element type E is abstract, and ColumnClaim is transcribed by its three fields. Only the length law is claimed - not injectivity, column bounds, or any WHIR/verifier soundness property. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission (local Docker image was pruned with a host disk cleanup and is not required for the hosted gate)."
+}
