@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "formTerms length = sum of zipped form term counts",
+  "claim": "Over the formTerms transcription (Statement/Prover/Table.lean:55-56 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - powers zipped with forms, coefficients scaled), we prove formTerms_length: (formTerms fp forms).length = ((fp.zip forms).map fun wf => wf.2.terms.length).sum, by a zip-list flatMap length induction. Non-vacuity: formTerms [2,3] [f1,f2] = [([0],10),([1,2],14),([3],33)] by decide (scaled coefficients pinned, lengths add), zip-truncation keeps the first form only, empty boundaries. Upstream proves only evaluate_formTerms; no length theorem exists in the pinned tree.",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for formTerms length - 0 hits (evaluate_formTerms only); 565-slug census - 0 hits; fresh research tree - 0 hits (name-mentions in honest-table-phase/six-table artifacts occur inside evaluate/degree proofs, checked disjoint). Proposed slug leanvm-formterms-length is free. xiPowers lengths demoted (inline have hfp upstream). Neighbouring Table/Witness surface heavily mined: size_foldHigh, length_termPoly/formPoly/tableRound, evaluate_*Terms, finalEvals_eq/tableEvals_eq, opCount_traceSteps, committedSizeOf_eq, countReads_spec, tableOf_lt/inj, plus fresh kills leanvm-tableevals-exact-spec/table-fold-state-laws/runsteps-opcount-spec/ve-committed-size-exact/ve-address-index-exact - all inventoried and excluded.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Table.lean @ b813e679: formTerms def (:55-56) with evaluate_formTerms; length_termPoly/formPoly/tableRound named upstream",
+      "relationship": "Upstream proves the evaluation of formTerms and lengths of neighbouring term builders, but never the length of formTerms itself. This contribution proves the exact zip-sum length law by flatMap induction on the transcribed definition - statement absent upstream (grep-verified)."
+    },
+    {
+      "reference": "Fresh research tree: leanvm-tableevals-exact-spec, leanvm-table-fold-state-laws-b813e679, leanvm-runsteps-opcount-spec-identity, ve-committed-size-exact, ve-address-index-exact",
+      "relationship": "Adjacent Table/Witness exact-spec packages credited in the fresh tree, inventoried and excluded: evaluation tables, fold state, op counts and committed sizes - disjoint definitions and no formTerms length clause. Name-mentions inside evaluate proofs checked and disjoint."
+    }
+  ],
+  "research_direction": "Prover table conformance: exact term count of batched formTerms.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full inventories of Prover/Table (176 lines) and Prover/Witness (221) at the pin (size_foldHigh/length_*/evaluate_*/finalEvals_eq/tableEvals_eq/opCount_traceSteps/committedSizeOf_eq/countReads_spec/tableOf_lt/tableOf_inj killed as upstream-named; fresh-tree exact-spec slugs killed); pinned-tree grep for formTerms length (0 hits); 565-slug census (0 hits); fresh research tree grep (0 hits beyond evaluate-proof mentions)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-formterms-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-formterms-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed formTerms over Nat-shadow forms, proved the zip-sum length law by flatMap induction, added decide examples pinning scaled coefficients and zip truncation, and ran the Table/Witness dedup inventories above. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Nat-shadow transcription disclosed: forms/coefficients are plain Nat term lists (upstream field elements abstracted), and only the length law is claimed - no evaluation claim beyond the transcribed scaling. Backup candidates (jumpTerms_length = 4 for every cp, rowTerms_length combined shape) are excluded from this bundle (file instead, not alongside, per recon ranking). Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
