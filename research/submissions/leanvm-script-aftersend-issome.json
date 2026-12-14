@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "afterSend isSome iff the script head is a send",
+  "claim": "Over the Script transcription (Statement/Prover/Script.lean:31-44 constructors ret/send/sample/grind/commit/query; E,K shadowed to Nat) with all eight Run.lean projections transcribed (Statement/Prover/Run.lean:119-166), we prove afterSend_isSome_iff: (afterSend s).isSome <-> exists x k, s = some (Script.send x k), with corollary afterSend_eq_some_iff naming the continuation k. Proof by constructor cases on s. Non-vacuity in-bundle: send 7 / ret 0 positives (both iff directions instantiated, rfl/decide) and none/ret/sample negatives. No isSome or existential statement for any after* projection exists in the pinned tree (only unrelated VerifierProgram.after hits).",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for after* isSome/existential statements - 0 hits (neighbours after*_eq in Refine:67-85, step, OCorr.after disclosed as definitional adjacency; the iff statement itself is unstated); 565-slug census - 0 hits; fresh research tree - after* occurs only as runFrom step-unfoldings in big artifacts, no isSome clause. Proposed slug leanvm-script-aftersend-issome: 0 hits. Load-bearing kill found and excluded: wire length laws already filed verbatim (leanvm-prover-wire-empty-plain-defect), with roundGrind∘wire.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Run.lean:119-166 (afterSend and seven sibling projections), Refine.lean:67-85 (after*_eq neighbours), Script.lean:31-44 (Script inductive)",
+      "relationship": "Upstream defines the projections and proves definitional equalities (after*_eq) and step behaviour, but never the isSome/existential characterisation of when afterSend succeeds. This contribution states and proves the iff (plus continuation-naming corollary) on the transcribed definitions - adjacency disclosed, statement 0-hit upstream."
+    },
+    {
+      "reference": "Credited slug leanvm-prover-wire-empty-plain-defect (wire length laws, filed verbatim)",
+      "relationship": "Owns the neighbouring wire roundGrind length surface in the same Script/Run layer - inventoried as a load-bearing kill and excluded. Disjoint definitions (wire encoding vs afterSend projection); no shared proof."
+    }
+  ],
+  "research_direction": "Prover script conformance: exact success characterisation for the afterSend projection.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventory of Prover/Script at the pin with Run.lean projection neighbours (after*_eq/step/OCorr.after adjacency mapped); pinned-tree grep for after* isSome/existential statements (0 hits); 565-slug census (0 hits; wire-length slug found as kill); fresh research tree grep (only runFrom step-unfoldings, no isSome clause)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-script-aftersend-issome.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-script-aftersend-issome.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidates shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed Script and all eight projections with Nat shadows for E/K, proved the afterSend isSome iff and eq-some corollary by constructor cases, added positive/negative decide examples, and ran the Script dedup searches above including the wire-length kill. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Shadow transcription disclosed: E/K roles are shadowed to Nat and Word to List Nat (the stated laws depend only on constructor/Option structure, identical on the carrier); only afterSend is characterised - the sibling projection iffs are named family successors, not claimed. Definitional adjacency to upstream after*_eq/step lemmas is disclosed in prior_art; the contribution is the unstated existential characterisation. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
