@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "E.limb indices wrap modulo 2: limb (i+2) = limb i",
+  "claim": "Transcribing K, E, E.limb and E.ofLimbs from Statement/Field.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48 (E has exactly two limbs, eParams.d = 2, indices 0 and 1; data-carrier deviation disclosed in limitations), we prove the period-2 wrap law: limb_two (x.limb 2 = x.limb 0), limb_three (x.limb 3 = x.limb 1), limb_four/five, and in general limb_add_two: for every x and i : Fin 2, x.limb (i + 2) = x.limb i, plus the ofLimbs instances limb_two_ofLimbs/limb_three_ofLimbs. The selected theorem is limb_add_two. There is no third limb for index 2 to address: the literal is reduced modulo 2 when the Fin 2 index is elaborated.",
+  "novelty": "Searches on 2026-12-14: grep of the whole pinned formal tree for limb wrap theorems finds only the prose warning in formal/AGENTS.md (a numeral index wraps) - no theorem; 565-slug census contains no slug with limb/wrap for this law; local research-branch tree grep - 0 hits for limb_two/limb_add_two shapes. Closest credited neighbour leanvm-digest-halves-roundtrip covers only in-range indices 0 and 1, which is exactly the regime this law complements.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/AGENTS.md @ b813e679: prose warning that a numeral limb index wraps (x.limb 2 reads limb 0)",
+      "relationship": "Documented behavior, not a proved theorem anywhere in the pinned tree. This contribution formalizes the wrap law (literal cases 2-5, general i+2 law, and ofLimbs instances) on the transcribed definitions."
+    },
+    {
+      "reference": "Credited leanvm-digest-halves-roundtrip submission (in-range limb clauses 0 and 1)",
+      "relationship": "Covers in-range limb access only. Disjoint index regime from this bundle's wrap laws (indices >= 2); no shared proof steps beyond the transcribed definitions."
+    }
+  ],
+  "research_direction": "Field limb-index conformance: modulo-2 wrap law for E.limb at the two-limb boundary.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: whole pinned formal tree grep for limb wrap theorems (only AGENTS prose warning hit); 565-slug census (no limb/wrap slug); local research-branch tree grep for limb_two/limb_add_two shapes (0 hits). Correction recorded during the hunt: at this pin E is two-limbed (eParams.d = 2), so index 2 is the wrap case, not in-range."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-elimb-wrap.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-elimb-wrap.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate theorems shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed K/E/E.limb/E.ofLimbs from the pinned Field.lean on their data carriers, proved the wrap laws by rfl/index arithmetic, and ran the dedup searches above including correction of the three-limb premise (E is two-limbed at this pin). Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Data-carrier deviations disclosed: K is BitVec 64 and E is Vector K 2 (upstream CompPoly BF64/Ext eParams), limb is Vector.get (upstream Ext.coeff, equal by rfl on ofVector per credited coeff_ofVector_fin2), and upstream namespaces are dropped - the same deviation earlier credited bundles use; the theorems are pure Fin 2 index facts, hence identical on the carrier. No field arithmetic is claimed. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
