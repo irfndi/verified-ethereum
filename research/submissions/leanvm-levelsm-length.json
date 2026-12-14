@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "levelsM length: a height-k tree stores exactly k+1 levels",
+  "claim": "Over the Id-form transcription of levelsM/buildTreeM (Statement/Prover/Prove.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48 - leafDigests/parents/levels/buildTree with hash abstracted; parents use the upstream n/2 truncation shape), we prove levels_length: (levels hash k level).length = k + 1 by induction on k generalising level, with corollary buildTree_levels_size: (buildTree hash h w).levels.size = h + 1 (so the root index h Tree.root reads is in range). Non-vacuity: sum-hash witnesses (parents 3/7 of #[1,2,3,4], root 10, levels length/size = 3 at height 2, = 1 at height 0) by decide/simp. No named upstream theorem or inline occurrence states the length (levelsM_id_succ is only the WithHash succ shape).",
+  "novelty": "Searches on 2026-12-15: pinned formal tree @b813e679 grep for levelsM length laws - 0 named hits, 0 inline occurrences; 565-slug census - 0 hits; fresh-tree proximity scan + filenames - 0 hits. Proposed slug leanvm-levelsm-length is free. Load-bearing kills inventoried: sibling involution (sib_sib upstream), parentsM size = n (fresh defect record), openingTokens height-0/1 spectrum (fresh records - the nil-positions backup is distinct and excluded here), searchM eval/iffs, leafDigestsM size (one-simp corollary).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Prove.lean @ b813e679: levelsM/buildTreeM definitions; WithHash levelsM_id_succ (succ shape only); Statement/Prover/Run.lean Tree.root reading levels[h]",
+      "relationship": "Upstream defines the level iteration and reads the root at index h, but never proves the stored level count equals h+1. This contribution proves levels_length by generalising induction and the buildTree size corollary on the Id transcription - the in-range root guarantee is unstated upstream (grep-verified)."
+    },
+    {
+      "reference": "Fresh research tree @7ba7a56-era records: parentsM size defect, openingTokens height-0/1 alias-defect clauses",
+      "relationship": "Adjacent Run/Prove fragments credited in the fresh tree (parent-count defect, opening-token aliasing at heights 0/1 with positions nonempty). Inventoried and excluded: disjoint clauses from the levels-length law; the nil-positions opening backup is likewise excluded from this bundle."
+    }
+  ],
+  "research_direction": "Merkle tree build conformance: exact level count stored by buildTreeM.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Prover/Prove and Prover/Run at the pin (sibling involution, parentsM size, openingTokens spectrum, searchM, prove bad-rate, leafDigestsM size killed as upstream-named/slug-owned/one-simp); pinned-tree grep for levelsM length (0 hits); 565-slug census (0 hits); fresh-tree proximity scan and filenames (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-levelsm-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-levelsm-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed leafDigests/parents/levels/buildTree in Id form with hash abstracted, proved levels_length by generalising induction and the buildTree size corollary, added concrete sum-hash decide examples, and ran the Prove/Run dedup inventories above. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Id-form transcription disclosed: monadic levelsM/buildTreeM are transcribed in Id (upstream levelsM_id_succ shape), parents keeps the upstream n/2 truncation (with its odd-leaf behaviour unchanged), and only the level-count laws are claimed. Backup candidates (openingTokens_nil/openingBytes_nil at empty positions, Script afterSend isSome characterisations - definitional-adjacent, not bundle-proved) are excluded. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
