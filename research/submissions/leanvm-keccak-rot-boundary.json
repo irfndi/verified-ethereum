@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Keccak.rot collapses at multiples of 64 but is not 64-periodic",
+  "claim": "Transcribing Keccak.rot verbatim from leanEthereum/leanVM @ b813e6792f81be77b6b6bef8baae539a0426fe48 (formal/Statement/Keccak.lean L53-L55; Nat written for upstream Mathlib notation), we prove the sharp boundary law: (1) rot_eq_self_of_multiple_of_64: for every lane x and n with n % 64 = 0, rot x n = x - at positive multiples the (64 - n) Nat subtraction truncates to 0 and the UInt64 shift-left amount is taken mod 64, so the map collapses to identity; (2) rot_not_periodic_64: rot is NOT 64-periodic in general, witnessed by rot 1 65 = 3 while rot 1 1 = 2. The bundle also records that the natural guess 64 <= n -> rot x n = x is false (checked by evaluation before proving).",
+  "novelty": "Searches on 2026-12-14: GitHub code search for rot_eq_self_of_multiple_of_64 and rot_not_periodic on MuncleUscles/verified-ethereum returned 0 hits; GitHub PR search for Keccak.rot returned exactly one hit, PR #600, which proves rotate_left = Keccak.rot only for n < 64 and records the >=65 divergence as observed by evaluation, not proved; grep of a local research-branch checkout (565 submissions) for rot_eq_self|multiple_of_64|rot_not_periodic found no hits; the pinned upstream tree has no theorem about Keccak.rot at n = 0 or n >= 64 beyond rot_eq_rotInline (rfl) and bit-level rot_bit for n < 64. Legacy GitHub code search does not index the research branch (positive control returned 0), so the PR search plus local tree grep are the load-bearing checks.",
+  "prior_art": [
+    {
+      "reference": "PR #600 / leanvm-keccak-lanes-permutation submission (rust-verifier-keccak-f-and-keccak-hash-equal-imported-keccak256)",
+      "relationship": "Closest prior art: proves rotate_left = Keccak.rot for n < 64 and explicitly records the n >= 65 divergence as observed by evaluation, not proved. This contribution formally proves the sharp boundary (identity exactly at multiples of 64, non-periodicity at 65)."
+    },
+    {
+      "reference": "leanVM Statement/Keccak.lean @ b813e679: rot_eq_rotInline, rot_bit (n < 64)",
+      "relationship": "Upstream in-range characterizations of the same transcribed definition. This contribution concerns only the out-of-intended-domain regime n >= 64, which upstream does not state."
+    }
+  ],
+  "research_direction": "Keccak lane-rotation conformance at the out-of-domain boundary (n >= 64) for leanVM verifier semantics.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: gh code search for both theorem names on MuncleUscles/verified-ethereum (0 hits; research-branch indexing caveat documented in novelty); gh PR search 'Keccak.rot' (exactly 1 hit, PR #600) and 'keccak rot periodic' (0 hits); grep of local research-branch checkout (565 submissions) for the theorem names (0 hits); grep of pinned leanVM formal tree for rot theorems at n=0 or n>=64 (none). The false lead 64 <= n -> rot x n = x was checked by evaluation first and is false (rot 1 65 = 3)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-rot-boundary.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-keccak-rot-boundary.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0), with #print axioms showing only [propext, Quot.sound] for both theorems; pinned-hosted verification is pending submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed Keccak.rot verbatim from the pinned leanVM tree, checked and refuted the naive 64 <= n guess by evaluation, and proved rot_eq_self_of_multiple_of_64 (Nat truncation + UInt64 shift-mod-64) and rot_not_periodic_64 (concrete witness by decide). Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed rot definition at the stated pin: no claim about in-range (n < 64) rotation correctness beyond the cited upstream/PR #600 results, and no protocol soundness claim. The bundle writes Nat for upstream Mathlib Nat notation (core-only context; statement unchanged). Local verification used stock Lean 4.34; pinned 4.36 hosted verification is pending, with residual risk confined to UInt64.toNat_shiftLeft naming/simp normal form."
+}
