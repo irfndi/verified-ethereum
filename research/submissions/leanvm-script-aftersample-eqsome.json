@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "afterSample returns some t iff s is a sample k with k c = t",
+  "claim": "Over the Script transcription (Statement/Prover/Script.lean:31-44; E,K shadowed to Nat) and the afterSample projection (Statement/Prover/Run.lean:119-166), we prove afterSample_eq_some_iff: for all c, s, t, afterSample c s = some t <-> exists k, s = some (.sample k) and k c = t - naming the exact continuation t produced when the challenge c is fed to the script's sample node. Proof by constructor cases (Option.some.inj forward; constructor injection + congrArg some backward). Non-vacuity: positives at challenges 3 and 7 (both directions instantiated), negatives none/ret/send/grind heads, plus distinguishing ret (c+1) continuation refutation.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for afterSample eq-some/continuation-value characterisation - 0 hits (only afterSample_eq step form at Refine:71); 565-slug census - 0 hits; fresh research tree incl. the merged leanvm-script-destructors-exact (PR #1361) - 0 hits for this eq-some statement (destructors states the separate presence clause afterSample c S != none <-> exists k, S = some (.sample k) and the value-on-own-move clause afterSample c (some (.sample k)) = some (k c), both disclosed as adjacency in prior_art). Proposed slug leanvm-script-aftersample-eqsome: 0 hits. isSome forms killed (destructors-exact covers them).",
+  "prior_art": [
+    {
+      "reference": "Merged research submission leanvm-script-destructors-exact (PR #1361, research head 0f41dfd): presence clauses after* S != none <-> exists ... and value-on-own-move clauses afterSample c (some (.sample k)) = some (k c)",
+      "relationship": "Direct adjacency disclosed: destructors proves presence (a != none iff head matches) and the value on its own move separately. This contribution proves the combined eq-some form naming the produced continuation t (exists k, s = some (.sample k) and k c = t), which follows from the two clauses by Option.some.inj/congrArg but is not stated there. If the jury treats the combination as covered by destructors-exact, this filing is redundant - disclosed candidly before submission."
+    },
+    {
+      "reference": "leanVM Statement/Prover/Refine.lean:71 (afterSample_eq step form) and Run.lean:119-166 (projections); Script.lean:31-44 (Script inductive)",
+      "relationship": "Upstream defines the projection and its step equation; the eq-some characterisation with the continuation value is unstated upstream (grep 0 hits). Transcription shadows E/K to Nat (laws depend only on constructor/Option structure)."
+    }
+  ],
+  "research_direction": "Prover script conformance: exact continuation produced by afterSample at challenge c.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventory of Script + all eight Run projections against N22's transcription; pinned-tree grep for afterSample eq-some (0 hits; afterSample_eq step form only); 565-slug census (0 hits); fresh research tree grep incl. leanvm-script-destructors-exact (presence and own-move clauses found; combined eq-some statement 0 hits); deviation recorded: preferred isSome targets were killed because destructors-exact states them in != none form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-script-aftersample-eqsome.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-script-aftersample-eqsome.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed Script and the afterSample projection with Nat shadows for E/K, proved the eq-some iff by constructor cases (Option.some.inj and congrArg some), added positive/negative decide examples, and ran the dedup searches including finding leanvm-script-destructors-exact as adjacency and killing the isSome variants. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Shadow transcription disclosed: E/K are shadowed to Nat (the stated law depends only on constructor/Option structure, identical on the carrier); only afterSample eq-some is claimed - afterGrind/other eq-some siblings are named backups, not claimed. Adjacency to destructors-exact is disclosed in prior_art; the exact eq-some statement is unstated in the fresh tree (grep-verified). Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
