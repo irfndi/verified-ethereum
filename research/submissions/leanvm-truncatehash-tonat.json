@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "HashSig.truncateHash keeps exactly the low 128 bits",
+  "claim": "Transcribing digestBits, Digest, HashOutput and truncateHash verbatim from Statement/HashSignatures.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48 (namespace HashSig), we prove the defining arithmetic identity truncateHash_toNat: for every 256-bit hash output, (truncateHash output).toNat = output.toNat % 2^128. Proof is one rewrite by BitVec.extractLsb'_toNat and simp [digestBits]. No upstream theorem states this identity: Codec.lean proves laws for other encoders (littleEndianBytes, digestsPayload) and truncateHash appears only in downstream scattered laws.",
+  "novelty": "Searches on 2026-12-14: slug census of all 565 research-branch submissions - 0 hits for truncateHash_toNat/truncatehash; local research-branch tree grep for truncateHash_toNat - 0 hits; pinned leanVM formal tree grep - no toNat identity for truncateHash anywhere in formal/ (only downstream truncateHash_zero/halves/uniformity laws in other files). Dedup doubles-checks the avoided shapes from prior units (lanesBytes take/drop/append/replicate, digest-halves, wordBytes_len) are not reused here.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal tree @ b813e679: downstream truncateHash_zero, halves family and uniformity laws",
+      "relationship": "Existing scattered downstream laws about truncateHash values. This contribution adds the missing defining arithmetic identity (toNat = output % 2^128) in the Codec/HashSignatures definitional layer."
+    },
+    {
+      "reference": "leanVM Common/Codec.lean @ b813e679: digestsPayload/digestsOfPayload length and roundtrip theorems",
+      "relationship": "Adjacent encoder laws for digest payloads in the same file family. Disjoint definitions and properties; this bundle covers only truncateHash from Statement/HashSignatures.lean."
+    }
+  ],
+  "research_direction": "Hash-signature truncation conformance: the arithmetic identity defining HashSig.truncateHash.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: inventory of Codec.lean cone at pin b813e679 (20 upstream public theorems mapped, truncateHash has no Codec.lean law); 565-slug census for truncateHash shapes (0 hits); local research-branch tree grep (0 hits for truncateHash_toNat); pinned formal tree grep for a truncateHash toNat identity (0 hits). Fallback candidates hasherInput_length and digitSum_le were inventoried and ranked below the chosen identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-truncatehash-tonat.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-truncatehash-tonat.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) inventoried the Codec.lean cone at the pin, transcribed digestBits/Digest/HashOutput/truncateHash verbatim from Statement/HashSignatures.lean, and proved truncateHash_toNat by BitVec.extractLsb'_toNat + simp [digestBits]. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the four transcribed definitions and their identity at the stated pin: no claim about hasherInput, digitSum, hash-chain or Merkle-root behavior, and downstream truncateHash laws are cited as prior art, not reproved. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
