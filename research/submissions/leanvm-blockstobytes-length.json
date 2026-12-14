@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "blocksToBytes length is 136 bytes per block",
+  "claim": "Over the verbatim Keccak block serialiser (Common/Defs.lean:104,120 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - KBlock.toBytes B = B.1.toList ++ B.2.toList, blocksToBytes beta = beta.flatMap KBlock.toBytes, KBlock = DigestBytes x KRest = 32 + 104 bytes), we prove blocksToBytes_length: (blocksToBytes beta).length = 136 * beta.length via the single-block helper kblock_toBytes_length (= 136). Non-vacuity: two concrete blocks serialise to 272 bytes (theorem instance and #guard-replaced examples), one block to 136, empty to 0; take 32 of a block is its first vector.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for blocksToBytes length - 0 named hits (neighbours cover only the %136=0 image case blocksToBytes_toBlocks/toBlocks_length, or the 200-byte KState length_toBytes at Lanes:219); 565-slug census - 0 hits; fresh research tree - blocksToBytes occurs in 0 research files. Proposed slug leanvm-blockstobytes-length checked free. Kills inventoried: KBlock.ofBytes_toBytes already upstream as ofBytes_toBytes_block (Paths:210); keccakPadBytes take-prefix demoted; absorbAll_append ranked #3 with Guest-Batch name collision disclosure.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Defs.lean @ b813e679: KBlock.toBytes (:104), blocksToBytes (:120), KBlock/KRest/DigestBytes (:76-86); blocksToBytes_toBlocks/toBlocks_length (%136=0 image case); Lanes:219 length_toBytes (200-byte KState)",
+      "relationship": "Upstream defines the serialiser and proves the image-side %136=0 roundtrip plus the KState length, but never the cardinality of blocksToBytes for an arbitrary block list. This contribution proves the exact 136 * beta.length law by flatMap induction - statement 0-hit in the pinned tree, slugs and the fresh tree."
+    },
+    {
+      "reference": "leanVM Statement/Prover Rediscovery paths:210 ofBytes_toBytes_block (KBlock.ofBytes_toBytes already named)",
+      "relationship": "Adjacent KBlock codec roundtrip already credited upstream - inventoried as a kill and excluded. Disjoint statement from the list-length law; no shared proof beyond the KBlock definitions."
+    }
+  ],
+  "research_direction": "Keccak block serialisation conformance: exact byte-length law for blocksToBytes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Prob.lean (theorems only, QueryCostAtMost machinery mined in N11), RomComm.lean (all pinned-def laws named in-file; pure core is VCVio QueryCache proved upstream) and Sponge.lean (named pure laws in-file; two unnamed corners identified) at the pin; pinned formal grep for blocksToBytes length (0 named hits); 565-slug census (0 hits); fresh research tree grep (blocksToBytes 0 files)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-blockstobytes-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-blockstobytes-length.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed DigestBytes/KRest/KBlock/KBlock.toBytes/blocksToBytes verbatim, proved the single-block length helper and the blocksToBytes_length law by flatMap induction, added theorem-instance and concrete examples, and ran the Prob/RomComm/Sponge dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed KBlock/blocksToBytes fragment at the stated pin (DigestBytes = Vector UInt8 32, KRest = Vector UInt8 104 as upstream): no claim about the lookup append backups (excluded) or keccakPadBytes/absorbAll surfaces (killed/ranked not bundled). Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
