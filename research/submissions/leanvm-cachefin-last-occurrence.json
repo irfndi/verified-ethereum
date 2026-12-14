@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "cacheFin answers by last occurrence, no injectivity needed",
+  "claim": "Transcribing cacheFin and its QueryCache helpers from Common/FreshTable.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48, we prove cacheFin_apply_of_last: for every cache, inputs and outputs, whenever i is the last index with its input (forall j, inputs j = inputs i -> j.val <= i.val), cacheFin cache inputs outputs (inputs i) = some (outputs i). No injectivity hypothesis is needed: cacheFin inserts head-first so the last occurrence wins. Upstream cacheFin_apply covers only the injective case and is silent on duplicates. A concrete n=2 duplicate example in the bundle shows the last output is kept (non-vacuity).",
+  "novelty": "Searches on 2026-12-14: pinned-tree grep for cacheFin_last / last-occurrence theorems - 0 hits (upstream has cacheFin_apply_of_not_mem and injective cacheFin_apply only); 565-slug census - 0 hits; local research-branch tree re-grep on a fresh fetch (590 submissions) for cacheFin_apply_of_last, cacheFin_last and all target symbols - 0 hits. Siblings checked and excluded as upstream/credited: MessageValue laws (Codec.lean), Message injectivity (in-file), SimDefs laws (Indiff2/Bound), hasherInput/digitSum shapes from prior units.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/FreshTable.lean @ b813e679: cacheFin_apply (injective case), cacheFin_apply_of_not_mem",
+      "relationship": "Upstream proves the answer law only under Injective inputs, plus the not-present case. This contribution proves the duplicate case by last-occurrence, with no injectivity hypothesis - the complementary regime upstream is silent on."
+    },
+    {
+      "reference": "leanVM Common/Codec.lean @ b813e679: MessageValue/ofValue/window laws (20 public theorems inventoried)",
+      "relationship": "Adjacent serialization laws in the same Common layer, inventoried to avoid duplication. Disjoint definitions and properties from cacheFin in FreshTable.lean; no shared proof."
+    }
+  ],
+  "research_direction": "Verifier cache/streaming-table conformance: last-occurrence answer law for cacheFin without injectivity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-14: per-file inventories of MessageValue/Message/SimDefs/Eager/StaticSwap/FreshTable at the pin (load-bearing theorems in-file for the skipped files); grep of pinned tree for cacheFin last/length theorems (0 hits); 565-slug census (0 hits); fresh research-branch tree grep for cacheFin_apply_of_last and target symbols (0 hits, 590 submissions)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-cachefin-last-occurrence.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-cachefin-last-occurrence.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed cacheFin and QueryCache helpers from the pinned FreshTable.lean, proved cacheFin_apply_of_last by induction on n (reusing the transcribed not-mem helper), added a concrete duplicate non-vacuity example, and ran the dedup searches above including mined-neighbour rejections. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed cacheFin/QueryCache fragment at the stated pin: no claim about QueryCache oracle semantics beyond the transcribed cacheQuery clauses, and upstream helpers (cacheQuery_self/of_ne, cacheFin_apply_of_not_mem) are transcribed/reproved for the model, not claimed. Backup candidates from recon (queriesIn_mono fragment, tableAnswers pair) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
