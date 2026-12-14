@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "hasherInput drops prefix and address to leave exactly the payload",
+  "claim": "Over the verbatim hash-signature hasher input (Statement/HashSignatures.lean:80-81 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - hasherInput hashPrefix address payload = littleEndianBytes 16 hashPrefix ++ address ++ payload), we prove hasherInput_drop_payload: (hasherInput hashPrefix address payload).drop (16 + address.length) = payload - the payload sits at offset 16 + address.length. Companions proved in the bundle: hasherInput_take_prefix (first 16 bytes are the prefix encoding), hasherInput_drop_prefix, hasherInput_length. Non-vacuity by decide: concrete prompt input drops to [3,4,5]; take/drop prefix examples; length 19 example.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree regex census for generic hasherInput take/drop theorems - 0 hits (neighbours are wrapper lengths thInput_length/addressedHashInput_length and an rfl bridge; adjacency disclosed); 565-slug census - 0 hits; fresh research tree - 0 hasherInput hits; dressed take/drop forms swept, 0. Proposed slug leanvm-hasherinput-drop-payload checked free. Killed/demoted: digestsPayload_succ family (N26), generic littleEndianBytes_zero (research n=8 instance), digestDigits val (digit_val pinned), signatureByteCount arithmetic (pinned decide counts), digitSum_le/nodePayload_length (twin-copy risk).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/HashSignatures.lean @ b813e679: hasherInput def (:80-81), thInput_length, addressedHashInput_length (wrapper lengths only), rfl bridge",
+      "relationship": "Upstream states only length facts of wrapper hasher inputs, never the generic take/drop decomposition of hasherInput. This contribution proves the exact payload-offset drop law (plus take/drop prefix and length companions) on the verbatim definition - statement 0-hit upstream and in the fresh tree."
+    },
+    {
+      "reference": "Credited N26 slug leanvm-digestsofpayload-short-zero and pinned Codec length_littleEndianBytes",
+      "relationship": "length_littleEndianBytes is a pinned helper (used as unclaimed lemma). digestsPayload_succ family is already proved in N26 reconnaissance and excluded; disjoint definitions from the hasherInput split."
+    }
+  ],
+  "research_direction": "Hash-signature hasher input conformance: exact payload offset in hasherInput.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventory of Statement/HashSignatures remaining defs (beyond N24/N26) and Statement/SufCma pure defs at the pin; pinned formal grep for hasherInput take/drop (0 hits; wrapper lengths found); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-hasherinput-drop-payload.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-hasherinput-drop-payload.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed digestBits/truncateHash/littleEndianBytes/hasherInput verbatim, proved the length helper, take/drop prefix companions and the payload-offset drop law from List.drop_left', added decide examples, and ran the HashSignatures/SufCma dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed hasherInput fragment at the stated pin (PublicParameter = BitVec 128, HashInput = List UInt8 as upstream): no claim about wrapper hasher inputs beyond the companions, and no SufCma or cost claims (backups, excluded from this bundle). Adjacency to upstream length lemmas is disclosed in prior_art; the drop-payload law itself is unstated. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
