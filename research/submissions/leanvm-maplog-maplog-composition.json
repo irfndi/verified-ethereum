@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "mapLog is functorial: mapLog psi after mapLog phi = mapLog (psi o phi)",
+  "claim": "Transcribing SufCma.Transport.mapLog (Common/Transport.lean:29-30 @ b813e6792f81be77b6b6bef8baae539a0426fe48) over query-log entries, we prove mapLog_mapLog: mapLog psi (mapLog phi log) = mapLog (psi o phi) log for all answer maps phi/psi and logs. Included corollaries: request-projection commutation (mapLog_map_fst_map), leaf-index Nodup preservation (mapLog_nodup_leafIndex_iff), identity law (mapLog_id), and decide non-vacuity examples on a two-entry log. Upstream has no named composition theorem - only inline List.map_map simps (e.g. in win_eq, Rpm).",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for named mapLog composition laws - 0 hits (only inline simps downstream); 565-slug census - 0 hits; fresh 594-submission research tree greps for mapLog/parameterPayload/NoCoins - all empty. Proposed slug leanvm-maplog-maplog-composition is free. WithHash simulateQ_*WithHash bridges and Rerun laws inventoried and excluded as upstream-named.",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/Transport.lean @ b813e679: mapLog definition with named mapLog_length/mem_mapLog/forgeryGame_eq; inline List.map_map simp in Rpm win_eq",
+      "relationship": "Upstream names length/membership/game laws for mapLog but proves composition only inline as a simp step, never as a reusable theorem. This contribution formalizes functoriality (composition, projection commutation, Nodup preservation, identity) on the transcribed definition."
+    },
+    {
+      "reference": "leanVM Common/WithHash.lean + AdvBudget.lean @ b813e679: simulateQ_*WithHash bridge theorems (simulateQ_mapLog family)",
+      "relationship": "Adjacent simulation bridges over WithHash query logs, inventoried to avoid duplication. Disjoint statements from the pure mapLog functoriality laws here; no shared proof."
+    }
+  ],
+  "research_direction": "Transcript transport conformance: named functoriality laws for mapLog over query logs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full inventories of WithHash (398 lines), Transport (240) and Rerun (147) at the pin (simulateQ bridges, named Transport laws and essentially all Rerun laws killed as upstream-named); pinned-tree grep for named mapLog composition (0 hits); 565-slug census (0 hits); fresh 594-submission research tree greps mapLog/parameterPayload/NoCoins (empty)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-maplog-maplog-composition.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-maplog-maplog-composition.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed mapLog over sigma-type log entries, proved composition/projection/Nodup/identity laws by List.map_map simp and induction, added decide examples, and ran the dedup searches above including the WithHash/Rerun killed lists. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed mapLog over plain query-log entries at the stated pin: no claim about QueryLog monad semantics, forgery games, or WithHash simulation bridges beyond the transcribed map. The parameterPayload_length backup (WithHash) is excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
