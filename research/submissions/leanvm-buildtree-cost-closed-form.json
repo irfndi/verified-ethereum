@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "buildTree bound closed form: bound + b = 2^l * (a + b)",
+  "claim": "Over the plain Nat bound expression of buildTree_cost (Common/CostCombinators.lean:71 @ b813e6792f81be77b6b6bef8baae539a0426fe48), buildTreeBound l a b := 2^l * a + (2^l - 1) * b, we prove buildTreeBound_add_b: buildTreeBound l a b + b = 2^l * (a + b), with corollaries buildTreeBound_succ (bound at l+1 doubles plus one node), buildTreeBound_zero (= a), buildTreeBound_mono_level and buildTreeBound_mono_ab, plus decide non-vacuity examples (3 5 7 -> 96). Upstream uses the succ/zero/monotone forms only inline (have e1 at CostCombinators:81-84, simpa at :74, gcongr in XmssCost.treeNode_cost) and never names them.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree grep for 2^l*(a+b)/buildTreeBound named theorems - 0 hits (forms exist only inline); 565-slug census - 0 hits; fresh 594-submission research tree - 0 hits for buildTree_cost/treeNodeCost/advHashCalls/mapM_cost. Proposed slug leanvm-buildtree-cost-closed-form is free. Neighbour slug leanvm-keccak-permutation-count already owns the n/136+1 count (demoted, not claimed).",
+  "prior_art": [
+    {
+      "reference": "leanVM Common/CostCombinators.lean @ b813e679: buildTree_cost proof with inline have e1 (succ identity), simpa zero case; XmssCost.treeNode_cost inline gcongr monotonicity",
+      "relationship": "Upstream proves these algebra steps inline inside larger cost proofs, never as named reusable theorems, and never the closed form bound+b = 2^l*(a+b). This contribution names and proves the closed form plus succ/zero/monotonicity corollaries over the transcribed bound expression."
+    },
+    {
+      "reference": "Credited slug leanvm-keccak-permutation-count (n/136+1 Keccak permutation count)",
+      "relationship": "Owns the Keccak boundary count in the same cost layer. Inventoried and excluded here; disjoint definitions and no shared proof."
+    }
+  ],
+  "research_direction": "Prover cost algebra: named closed form and monotonicity laws for the buildTree bound.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: per-file inventories of CostCombinators/AdvBudget/QueryCost at the pin (all other cost algebra already named upstream theorems - killed list recorded); pinned-tree grep for buildTreeBound/closed-form (0 named hits); 565-slug census (0 hits); fresh 594-submission research tree grep (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-buildtree-cost-closed-form.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-buildtree-cost-closed-form.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed the buildTree_cost bound expression, proved the closed form by Nat algebra (subOneMulAdd helper), succ/zero/monotonicity corollaries and decide examples, and ran the dedup searches above including the Keccak-count demotion. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed plain-Nat bound expression: no OracleComp fragment is modelled and no claim is made about buildTree_cost itself beyond its bound expression at the stated pin. Backup candidates (advHashCalls/requestCalls disjointness with carrier abstraction, mapM_bound_append) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
