@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "chainPayload drops its 16 value bytes to the chain-index encoding",
+  "claim": "Over the verbatim leanXMSS chain payload (Statement/LeanXmss.lean:258-259 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - chainPayload chainIndex value = littleEndianBytes 16 value ++ littleEndianBytes 16 (BitVec.ofNat 128 chainIndex.val)), we prove chainPayload_drop_sixteen: (chainPayload chainIndex value).drop 16 = littleEndianBytes 16 (BitVec.ofNat 128 chainIndex.val) - the chain index sits at offset 16. Companions proved in the bundle: chainPayload_take_sixteen (first 16 bytes are the value encoding) and chainPayload_length (= 32). Non-vacuity by decide: chain 3/value 0 drops to 3 :: replicate 15 0; take/length examples at chain 63/value 5.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree regex census for chainPayload take/drop/getD theorems - 0 hits (length only inline at XmssCost:66; chain_input bridge is hash-input-level, adjacency disclosed); 565-slug census - 0 hits; fresh research tree - 0 chainPayload hits; dressed forms swept. Proposed slug leanvm-chainpayload-drop-sixteen checked free. Killed en route (grep-verified): messageDigest*/digestIndex/digestForsLeaves family (messageDigestBigEndian_succ at Model:373 and eq laws), framedMessage length/injectivity, levelNode cons laws, hashHalfForChain/upperHalfOfHash, chainPair even/odd, forsTreeIndex, plus all N26/N29 Codec/count/hasherInput surface.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/LeanXmss.lean @ b813e679: chainPayload def (:258-259); XmssCost:66 length-only inline use; chain_input bridge (hash-input level)",
+      "relationship": "Upstream states the payload shape and uses its length inline in cost arithmetic, but never a take/drop theorem for chainPayload. This contribution proves the exact split (drop 16 = chain-index encoding, take 16 = value encoding, length 32) on the verbatim definition - statement 0-hit upstream, in slugs and in the fresh tree."
+    },
+    {
+      "reference": "Credited N29 slug leanvm-hasherinput-drop-payload (hasherInput split); pinned Common/Codec length_littleEndianBytes",
+      "relationship": "length_littleEndianBytes is a pinned helper (unclaimed). The hasherInput split is a parallel layout law on a different definition (hash-signature hasher input); disjoint statement, no shared proof beyond the pinned helper."
+    }
+  ],
+  "research_direction": "leanXMSS chain payload conformance: exact 16-byte chain-index offset in chainPayload.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Statement/LeanSphincs and Statement/LeanXmss at the pin (kills listed in candidate-n30: messageDigest family, framedMessage, levelNode, hashHalfForChain/upperHalfOfHash, chainPair, forsTreeIndex, N26/N29 surfaces); pinned formal grep for chainPayload take/drop (0 hits; length inline only); 565-slug census (0 hits); fresh research tree grep incl. dressed forms (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-chainpayload-drop-sixteen.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-chainpayload-drop-sixteen.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed digestBits/littleEndianBytes/chainCount/ChainIndex/chainPayload verbatim, proved the length helper, take/drop companions and drop law from List.drop_left'/take_left', added decide examples, and ran the LeanSphincs/LeanXmss dedup searches incl. dressed forms. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the transcribed leanXMSS chainPayload fragment at the stated pin (Digest = BitVec 128, HashInput = List UInt8 as upstream): no claim about the chain_input bridge or key-derivation/address-type backups (excluded from this bundle). Adjacency to the chain_input hash-input bridge and inline cost length is disclosed in prior_art; the drop/take laws themselves are unstated. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
