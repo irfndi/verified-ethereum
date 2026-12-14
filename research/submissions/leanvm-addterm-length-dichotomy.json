@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "addTerm length dichotomy: grows iff the key is new",
+  "claim": "Over the addTerm definition (Statement/Verifier/Transcript.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48 - insert-or-merge into an association list), we prove addTerm_length_eq_add_one_iff: (addTerm l m c).length = l.length + 1 <-> m notin l.map Prod.fst, with companions addTerm_length_of_mem (merge keeps length), addTerm_length_of_not_mem (insert grows by one), addTerm_length_le and addTerm_length_cases. Non-vacuity by decide: insert grows [([0],10)] to length 2; merge [([0],10),([1],20)] + [1]5 = [([0],10),([1],25)]; empty insertion gives singleton. Upstream names only eval laws (sum_addTerm/deg2_addTerm), never the length dichotomy.",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for addTerm length laws - 0 named hits (eval laws only); 565-slug census addterm -> 0 hits; fresh research tree has the mem-keys iff (a_mem_addTerm) but no length law - disclosed, disjoint statement. Proposed slug leanvm-addterm-length-dichotomy is free. Surrounding Transcript/Layout surface is heavily mined upstream (byte readers, pendingLanes_length, stackOffsets/columnKappas/placementsOf lengths, powOk - all named upstream; Placement.stackPoint/committedLanes/columnIndexByName/layoutLimb/busLayout slug-owned).",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Verifier/Transcript.lean @ b813e679: addTerm def with sum_addTerm/deg2_addTerm eval laws; fresh-tree a_mem_addTerm (mem-keys iff)",
+      "relationship": "Upstream/research prove the value evolution and key-membership characterization of addTerm, but no length law. This contribution proves the length dichotomy (grow iff new key, merge preserves) and its companions - the cardinality companion to the keys iff, with disjoint proof by list induction."
+    },
+    {
+      "reference": "leanVM Statement/Verifier/Layout.lean @ b813e679: pendingLanes_length, stackOffsets/columnKappas/placementsOf lengths, powOk (named upstream); Placement.stackPoint/committedLanes/layoutLimb/busLayout (slug-owned)",
+      "relationship": "Inventoried to avoid duplication: the neighbouring Layout length surface is fully named upstream or already credited. addTerm in Transcript is the remaining unnamed length law. No shared proof."
+    }
+  ],
+  "research_direction": "Verifier transcript conformance: exact length law for addTerm insert/merge.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: full inventories of Verifier/Transcript and Verifier/Layout at the pin (byte readers, lane/stack/column lengths, powOk/grindProofOfWork killed as upstream-named; stackPoint/committedLanes/columnIndexByName/layoutLimb/busLayout/a_mem_addTerm killed as slug-owned); 565-slug census (addterm 0 hits); fresh research tree grep (keys-iff present, length law absent)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-addterm-length-dichotomy.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-addterm-length-dichotomy.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed addTerm, proved the length dichotomy and companions by induction on the association list, added decide insert/merge/empty examples, and ran the inventories/dedup searches above over Transcript+Layout. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Transcription is the pure association-list fragment of addTerm at the stated pin (Add/Zero coefficient classes abstracted); no claim about transcript evaluation sum_addTerm/deg2_addTerm beyond the transcribed update. Backup candidates (decimalNumeral/laneNames digit lengths - one uses Classical.choice, keccakCommitted_length decide census, siblingIn default) are excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
