@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "addCoeffs commutativity: padded coefficient addition commutes",
+  "claim": "Over the Nat-shadow transcription of addCoeffs (Statement/Prover/Mle.lean @ b813e6792f81be77b6b6bef8baae539a0426fe48 - pointwise coefficient addition with zero-padding of the shorter list), we prove addCoeffs_comm: addCoeffs a b = addCoeffs b a for all coefficient lists a b, by induction generalising b (padding cases rfl; cons/cons by Nat.add_comm + IH), plus the distributivity corollary scaleCoeffs_addCoeffs. Non-vacuity: [1,2,3]+[10] = [11,2,3] both ways (rfl/#guard), empty cases. Upstream proves length_/getD_/polyEval_addCoeffs only - no commutativity law. The candidate depends on no axioms in core Lean.",
+  "novelty": "Searches on 2026-12-15: pinned-tree grep for addCoeffs_comm/comm_addCoeffs/ac_comm - 0 hits (only length_/getD_/polyEval_addCoeffs upstream); 565-slug census - 0 hits; fresh research tree @7ba7a56 - 0 isolated hits. Proposed slug leanvm-addcoeffs-comm is free. Fresh-tree kills inventoried and excluded: sumRange_add split form, whole tableIndexOf bases-spec, private addAssoc, foldPairsA_size/prodFold_sizes.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Mle.lean @ b813e679: addCoeffs def with length_addCoeffs/getD_addCoeffs/polyEval_addCoeffs",
+      "relationship": "Upstream proves length, access and evaluation laws for padded coefficient addition but never commutativity. This contribution proves addCoeffs_comm (and scale distributivity) on the Nat-shadow transcription by a generalising induction - the symmetry law is absent upstream (grep-verified)."
+    },
+    {
+      "reference": "Fresh research tree @7ba7a56: sumRange_add (sr_add in worddot artifact), tableIndexOf bases-spec submission",
+      "relationship": "Adjacent MLE/coefficient arithmetic credited in the fresh tree, inventoried and excluded: different definitions (range sums, table index bases) and no addCoeffs commutativity clause. Disjoint from this bundle."
+    }
+  ],
+  "research_direction": "MLE coefficient arithmetic conformance: commutativity of padded addCoeffs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Prover/Mle and Prover/Columns at the pin (Columns announce fragment ranked backup; fresh-tree kills sumRange_add/tableIndexOf/addAssoc/foldPairsA_size recorded); pinned-tree grep for addCoeffs commutativity (0 hits); 565-slug census (0 hits); fresh research tree @7ba7a56 grep (0 isolated hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-addcoeffs-comm.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-addcoeffs-comm.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); the candidate depends on no axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed addCoeffs/scaleCoeffs as Nat shadows, proved commutativity by generalising induction and scale distributivity, added rfl/#guard non-vacuity examples, and ran the Mle/Columns dedup inventories above. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Nat-shadow transcription disclosed: upstream coefficients are field elements, transcribed as plain Nat (the commutativity/distributivity proofs use only Nat.add_comm/Nat.mul_add, identical on the carrier). Backup candidate (Columns Witness.announce length rows+2 shadow) is excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
