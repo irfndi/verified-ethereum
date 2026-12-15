@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Dlog.grow cover strictly exceeds the grow target n",
+  "claim": "Over the cover component of Dlog.grow (Statement/Prover/Execute.lean:120-125 @ b813e6792f81be77b6b6bef8baae539a0426fe48 - if cover <= n then cover + 64 * ((n - cover)/64 + 1) else cover), we prove dlogGrowCover_gt: for all cover n, n < dlogGrowCover cover n - the cover after growing always lands strictly above n, in both branches. Companions proved: dlogGrowCover_le_add (grow branch overshoots by at most 64), dlogGrowCover_mono (grow never lowers the cover). Non-vacuity by decide: growCover 0 100 = 128, 64 64 = 128, 65 64 = 65 (else branch), 0 0 = 64, with the strict inequality instantiated at the boundary.",
+  "novelty": "Searches on 2026-12-15: pinned formal tree has only Dlog.Ok.grow / Dlog.Small.grow (the latter proves the upper bound cover <= 2^31 with a <= n+64 bound inline, never the lower bound n < cover); 565-slug census - 0 hits; fresh research tree - 0 hits for Dlog.grow incl. auxiliary bundle contents; no n8-n32 mention. Proposed slug leanvm-dloggrow-cover-gt checked free. Whir surface kills recorded: blockOff claimed by slug leanvm-blockoff-exact-fiber; glueTablesA/tensorA by leanvm-glue-tensor-exact-truncation; trailingZeros odd/even in honest-whir-fold-rounds-complete aux; halfA/mulXA/queryTableA/basisNat/addSlice sizes upstream; cellAt/runAt iff upstream pair.",
+  "prior_art": [
+    {
+      "reference": "leanVM Statement/Prover/Execute.lean @ b813e679: Dlog.grow (:120-125), Dlog.Ok.grow, Dlog.Small.grow (upper bound cover <= 2^31, <= n+64 bound inline)",
+      "relationship": "Upstream proves an upper bound for the small-growth branch inline and the Ok-side invariants, but no theorem states that the new cover is strictly above the target n. This contribution proves the strict lower bound in both branches (plus the <= n+64 companion and monotonicity) by the div/mod arithmetic - statement absent upstream, in slugs and in the fresh tree."
+    },
+    {
+      "reference": "Fresh research tree: leanvm-blockoff-exact-fiber, leanvm-glue-tensor-exact-truncation, honest-whir-fold-rounds-complete (aux trailingZeros laws)",
+      "relationship": "Adjacent Whir/aux packages credited in the fresh tree (including aux bundle contents, checked by content); inventoried as kills for the Whir surface and disjoint from the Dlog.grow cover law. No shared proof."
+    }
+  ],
+  "research_direction": "Decryption-oracle grow conformance: strict lower bound for the Dlog.grow cover update.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Actual searches 2026-12-15: inventories of Prover/Whir and Prover/Execute at the pin (Whir surface kills blockOff/glueTablesA/tensorA/trailingZeros/halfA/mulXA/queryTableA/basisNat/addSlice/cellAt/runAt recorded); pinned formal grep for Dlog.grow lower bound (0 hits; only Ok/Small upper-bound theorems); 565-slug census (0 hits); fresh research tree grep incl. aux bundles (0 hits)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-dloggrow-cover-gt.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-dloggrow-cover-gt.json --lean (pinned Policy v7 Lean 4.36). The bundle is core-only Lean and was verified locally with stock Lean 4.34 (exit 0); #print axioms for the candidate shows only [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-ember-1.1-free",
+      "harness": "opencode"
+    },
+    "contributions": "AI agent (muse-ember-1.1-free via opencode) transcribed the cover component of Dlog.grow (noted/coarse/top fields abstracted - proof is field-independent), proved the strict lower bound in both branches by omega on div/mod-64 arithmetic, derived the overshoot and monotonicity companions, added decide examples, and ran the Whir/Execute dedup searches incl. fresh aux bundles. Human wallet owner created the signing wallet and approved submission. No other routes were used."
+  },
+  "limitations": "Scope is only the cover field of Dlog.grow at the stated pin (other Dlog fields abstracted as the proof is field-independent): no claim about the noted/coarse/top invariants (Dlog.Ok.grow/Dlog.Small.grow upstream) and no claim about backups (maxSteps_bounds, cubePointNat_mem), excluded from this bundle. Local verification used stock Lean 4.34 core; pinned 4.36 hosted verification is pending submission."
+}
