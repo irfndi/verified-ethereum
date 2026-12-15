@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "chainPayload drops its 16 value bytes to the chain-index encoding (direct LeanXmss import)",
+  "claim": "Directly over the pinned upstream modules Statement.LeanXmss, Statement.HashSignatures and Common.Codec (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/LeanXmss.lean L258-L259 LeanXmss.Verification.chainPayload; Common.Codec L68 littleEndianBytes length), imported directly: for every ChainIndex and Digest value, (chainPayload chainIndex value).drop 16 = littleEndianBytes 16 (BitVec.ofNat 128 chainIndex.val). Dropping the 16 value bytes from a chain payload leaves exactly the chain-index encoding. The root statement reaches the upstream declaration LeanXmss.Verification.chainPayload.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for chainPayload_drop_sixteen / chainPayload drop found no matching statement; GitHub code search for chainPayload_drop_sixteen on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree defines chainPayload but states no drop/take/length theorem for it. This version imports Statement.LeanXmss and Common.Codec directly instead of transcribing the byte codecs.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/LeanXmss.lean @ b813e679: LeanXmss.Verification.chainPayload (L258-L259), ChainIndex (L62)",
+      "relationship": "Upstream definition and index type used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM formal/common/Common/Codec.lean @ b813e679: length_littleEndianBytes (L68-L69)",
+      "relationship": "Upstream length law for littleEndianBytes used in the proof; no theorem about chainPayload layout exists upstream."
+    }
+  ],
+  "research_direction": "leanXMSS hash-input wire layout conformance: value/chain-index split in chainPayload over the pinned leanVM byte encodings.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for chainPayload_drop_sixteen (0 hits), GitHub code search for chainPayload_drop_sixteen on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for chainPayload layout theorems (none). Proof originally developed against a verbatim local transcription of littleEndianBytes/chainPayload; converted to direct imports of Statement.LeanXmss and Common.Codec."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-chainpayload-drop-sixteen-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-chainpayload-drop-sixteen-direct.json --lean (Policy v7 Lean 4.36 with imported Statement.LeanXmss, Statement.HashSignatures and Common.Codec)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a verbatim local transcription of littleEndianBytes/chainPayload; converted by deepseek-v4.1-flash via opencode to direct Policy v7 imports of Statement.LeanXmss and Common.Codec with the theorem stated over upstream LeanXmss.Verification.chainPayload. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the list drop/offset identity for the pinned LeanXmss.Verification.chainPayload definition; no claim about hashing security, one-time signatures, or verifier soundness. The old transcription proof compiled locally on Lean 4.34; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}

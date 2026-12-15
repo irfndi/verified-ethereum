@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Statement.LeanXmss",
+    "Statement.HashSignatures",
+    "Common.Codec"
+  ],
+  "theorem": "Contribution.chainPayload_drop_sixteen",
+  "source": "/-! # `chainPayload` offset law via direct LeanXmss import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/LeanXmss.lean` (`LeanXmss.Verification.chainPayload`) and\n`formal/common/Common/Codec.lean` (`length_littleEndianBytes`), imported via\n`Statement.LeanXmss`, `Statement.HashSignatures` and `Common.Codec`.\n\nDropping the 16 value bytes from a chain payload leaves exactly the chain-index\nencoding.\n-/\n\nnamespace Contribution\n\nopen HashSig LeanXmss.Verification\n\ntheorem chainPayload_drop_sixteen (chainIndex : LeanXmss.ChainIndex) (value : Digest) :\n    (chainPayload chainIndex value).drop 16 =\n      littleEndianBytes 16 (BitVec.ofNat 128 chainIndex.val) := by\n  have h16 := length_littleEndianBytes 16 value\n  show (littleEndianBytes 16 value ++\n    littleEndianBytes 16 (BitVec.ofNat 128 chainIndex.val)).drop 16 = _\n  rw [List.drop_left' h16]\n\nend Contribution\n",
+  "dependencies": []
+}
