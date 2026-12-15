@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Common.Codec",
+    "Statement.HashSignatures"
+  ],
+  "theorem": "Contribution.hasherInput_drop_payload",
+  "source": "/-! # `hasherInput` payload offset via direct Common.Codec import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/HashSignatures.lean` (`HashSig.hasherInput`) and\n`formal/common/Common/Codec.lean` (`length_littleEndianBytes`), imported\nvia `Common.Codec` and `Statement.HashSignatures`.\n\nDropping the 16-byte prefix and the address from the concatenated hasher input\nleaves exactly the payload.\n-/\n\nnamespace Contribution\n\nopen HashSig\n\ntheorem hasherInput_drop_payload (hashPrefix : PublicParameter) (address payload : HashInput) :\n    (hasherInput hashPrefix address payload).drop (16 + address.length) = payload := by\n  have hlen : (littleEndianBytes 16 hashPrefix ++ address).length =\n      16 + address.length := by\n    rw [List.length_append, length_littleEndianBytes]\n  show ((littleEndianBytes 16 hashPrefix ++ address) ++ payload).drop\n    (16 + address.length) = payload\n  rw [← hlen, List.drop_left' rfl]\n\nend Contribution\n",
+  "dependencies": []
+}

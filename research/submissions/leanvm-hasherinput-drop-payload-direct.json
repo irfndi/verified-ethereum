@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "hasherInput drops prefix and address to leave exactly the payload (direct Common.Codec import)",
+  "claim": "Directly over the pinned upstream modules Common.Codec and Statement.HashSignatures (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/HashSignatures.lean L80-L81 hasherInput; formal/common/Common/Codec.lean L68 littleEndianBytes length), imported directly: for every hashPrefix : PublicParameter, address and payload : HashInput, (HashSig.hasherInput hashPrefix address payload).drop (16 + address.length) = payload. This states the payload offset in the Truncate_16(H(prefix || address || payload)) hasher input. The root statement reaches the upstream declaration HashSig.hasherInput.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for hasherInput_drop_payload / hasherInput drop found no matching statement; GitHub code search for hasherInput_drop_payload on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree has the hasherInput definition and littleEndianBytes length law but no drop/payload theorem for hasherInput. This version imports Common.Codec/Statement.HashSignatures directly instead of transcribing the byte codecs.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/HashSignatures.lean @ b813e679: hasherInput (L80-L81), littleEndianBytes (L54-L56)",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM formal/common/Common/Codec.lean @ b813e679: length_littleEndianBytes (L68-L69)",
+      "relationship": "Upstream length law for littleEndianBytes used in the proof; no theorem about hasherInput layout exists upstream."
+    }
+  ],
+  "research_direction": "leanVM hash-signature wire layout conformance: payload offset in hasherInput over the pinned leanVM byte encodings.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for hasherInput_drop_payload (0 hits), GitHub code search for hasherInput_drop_payload on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for hasherInput drop/layout theorems (none). Proof originally developed against a verbatim local transcription of littleEndianBytes/hasherInput; converted to direct import of Common.Codec and Statement.HashSignatures."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-hasherinput-drop-payload-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-hasherinput-drop-payload-direct.json --lean (Policy v7 Lean 4.36 with imported Common.Codec and Statement.HashSignatures)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a verbatim local transcription of littleEndianBytes/hasherInput; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Common.Codec and Statement.HashSignatures with the theorem stated over upstream HashSig.hasherInput. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the list drop/payload offset for the pinned HashSig.hasherInput definition; no claim about hashing security, the tweakable hash, or verifier soundness. The old transcription proof compiled locally on Lean 4.34; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}
