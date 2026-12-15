@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "WHIR subspaceRootsAux length is min fuel layer.length",
+  "claim": "Directly over the pinned upstream module Statement.Verifier.Whir (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/Verifier/Whir.lean L73-L78, LeanVM.Protocol.Verifier.subspaceRootsAux), we prove the length law: for every fuel n : Nat, starting root last : K and layer : List K, (subspaceRootsAux n last layer).length = min n layer.length. This is the arbitrary-fuel, arbitrary-layer length law for the square-and-shift loop; upstream proves a prefix law and a closed form for a specific range layer, but not this general length law. The root statement reaches the upstream declaration LeanVM.Protocol.Verifier.subspaceRootsAux.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for subspaceRootsAux_length / length law found no matching statement; GitHub code search for subspaceRootsAux_length on MuncleUscles/verified-ethereum returned 0 hits (research branch is not indexed, local grep is load-bearing); pinned upstream formal tree has subspaceRootsAux_prefix (Guest/B1/Whir/Vanish.lean) and verifier_subspaceRoots_eq (closed form for a specific range layer) but no length law for arbitrary fuel and layer. This version imports Statement.Verifier.Whir directly instead of transcribing the loop with abstract field operations.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/Verifier/Whir.lean @ b813e679: def subspaceRootsAux (L73-L78)",
+      "relationship": "Upstream definition of the square-and-shift loop used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM Guest/B1/Whir/Vanish.lean: subspaceRootsAux_prefix",
+      "relationship": "Upstream proves a prefix law for the same loop; this contribution proves the general length law for arbitrary fuel and layer."
+    }
+  ],
+  "research_direction": "WHIR subspace-root generation conformance: length of the arbitrary-fuel square-and-shift loop over the pinned leanVM field K.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for subspaceRootsAux_length (0 hits), GitHub code search for subspaceRootsAux_length on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for length laws of subspaceRootsAux (only prefix and specific-range closed form found). Proof originally developed against a field-parametric verbatim transcription; converted to direct import of Statement.Verifier.Whir with the concrete upstream field LeanVM.Parameters.K."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-subspace-roots-aux-length.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-whir-subspace-roots-aux-length.json --lean (Policy v7 Lean 4.36 with imported Statement.Verifier.Whir)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a field-parametric verbatim transcription of subspaceRootsAux (Lean 4.34); converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Statement.Verifier.Whir with the theorem stated over the upstream LeanVM.Protocol.Verifier.subspaceRootsAux and concrete field K. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the length of subspaceRootsAux for arbitrary fuel and layer over the pinned field K; no claim about the values produced by the loop or WHIR soundness. The original proof was checked locally on Lean 4.34 against a transcription; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}

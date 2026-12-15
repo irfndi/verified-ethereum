@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Statement.Verifier.Whir",
+    "Mathlib.Tactic"
+  ],
+  "theorem": "Contribution.subspaceRootsAux_length",
+  "source": "/-! # WHIR `subspaceRootsAux` length law for the pinned leanVM verifier\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Verifier/Whir.lean` (`LeanVM.Protocol.Verifier.subspaceRootsAux`),\nimported via the pinned `Statement.Verifier.Whir` module.\n\nThe square-and-shift loop emits one root per fuel unit until the layer runs out:\nits length is `min fuel layer.length`, for every starting root and every layer\n(short, exact, or long).\n-/\n\nnamespace Contribution\n\nopen LeanVM.Parameters LeanVM.Protocol.Verifier\n\ntheorem subspaceRootsAux_length (n : Nat) (last : K) (layer : List K) :\n    (subspaceRootsAux n last layer).length = min n layer.length := by\n  induction n generalizing last layer with\n  | zero => simp [subspaceRootsAux]\n  | succ n ih =>\n    cases layer with\n    | nil => simp [subspaceRootsAux]\n    | cons a layer =>\n      simp only [subspaceRootsAux, List.map_cons, List.length_cons]\n      rw [ih]\n      simp only [List.length_map]\n      omega\n\nend Contribution\n",
+  "dependencies": []
+}
