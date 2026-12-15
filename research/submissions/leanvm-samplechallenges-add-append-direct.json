@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "sampleChallenges additive split (direct Statement.Verifier.Transcript import)",
+  "claim": "Directly over the pinned upstream module Statement.Verifier.Transcript (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/Verifier/Transcript.lean L152-L158, LeanVM.Protocol.Compile.VerifierProgram.sampleChallenges), imported directly: for all n m, sampleChallenges (n + m) = bind (sampleChallenges n) (fun xs => bind (sampleChallenges m) (fun ys => ret (xs ++ ys))). Sampling n + m challenges in one batch is sampling n, then m, and appending — as programs. The root statement reaches the upstream declaration sampleChallenges.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for sampleChallenges_add_append / sampleChallenges append found no matching statement; GitHub code search for sampleChallenges_add_append on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree proves only length identities (sampleN, returns_sampleN) and inline successor unfoldings, not the (n + m) append-split program equality. This version imports Statement.Verifier.Transcript directly instead of transcribing a VP fragment.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/Verifier/Transcript.lean @ b813e679: sampleChallenges (L152-L158), sampleChallenge, VerifierProgram.bind/Monad",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM Statement/Verifier/Transcript.lean: sampleN, returns_sampleN",
+      "relationship": "Upstream proves the length identity for sampled challenge lists; this contribution proves the program-level additive append split for arbitrary n + m."
+    }
+  ],
+  "research_direction": "VerifierProgram transcript sampling algebra: additive (n + m) split of sampleChallenges over the pinned leanVM monad.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for sampleChallenges_add_append (0 hits), GitHub code search for sampleChallenges_add_append on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for the (n + m) append-split equality (none; only length identities found). Proof originally developed against a local fragment transcription with a two-constructor VP monad; converted to direct import of Statement.Verifier.Transcript with bind laws proved for the full upstream VerifierProgram inductive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-samplechallenges-add-append-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-samplechallenges-add-append-direct.json --lean (Policy v7 Lean 4.36 with imported Statement.Verifier.Transcript)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a local fragment transcription of VerifierProgram/sampleChallenges; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Statement.Verifier.Transcript with bind_pure/bind_assoc_frag proved for the full upstream VerifierProgram inductive and the sampleChallenges_succ equation. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the program equality for sampleChallenges (n + m) inside the VerifierProgram monad; no claim about the sampled values, sponge behavior, or verifier soundness. The proof shape was checked with local Lean 4.34 against a stub replicating the upstream inductive and Monad; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}
