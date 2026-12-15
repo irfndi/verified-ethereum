@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "readScalars additive split (direct Statement.Verifier.Transcript import)",
+  "claim": "Directly over the pinned upstream module Statement.Verifier.Transcript (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/Verifier/Transcript.lean L143-L149, LeanVM.Protocol.Compile.VerifierProgram.readScalars), imported directly: for all n m, readScalars (n + m) = bind (readScalars n) (fun xs => bind (readScalars m) (fun ys => ret (xs ++ ys))). Reading n + m scalars in one batch is reading n, then m, and appending — as programs. The root statement reaches the upstream declaration readScalars.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for readScalars_add_append found no matching statement; GitHub code search for readScalars_add_append on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree has no named (n + m) append-split theorem for readScalars (only inline definitions and transcript routines). Distinct from the N2 sampleChallenges split: different constructor semantics (read absorbs prover scalars vs sample squeezes challenges); splitting-risk disclosed. This version imports Statement.Verifier.Transcript directly instead of transcribing a fragment.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/Verifier/Transcript.lean @ b813e679: readScalars (L143-L149), readScalar, VerifierProgram.bind/Monad",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "EthPQ N2 sampleChallenges_add_append (direct-import sibling)",
+      "relationship": "Parallel additive split for the sample constructor; the read path uses a distinct constructor and run semantics. Same proof schema, split across two submissions."
+    }
+  ],
+  "research_direction": "VerifierProgram transcript reading algebra: additive (n + m) split of readScalars over the pinned leanVM monad.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for readScalars_add_append (0 hits), GitHub code search for readScalars_add_append on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for a (n + m) append-split equality for readScalars (none). Proof originally developed against a local fragment transcription with read-only VP constructors; converted to direct import of Statement.Verifier.Transcript with bind laws proved for the full upstream VerifierProgram inductive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-readscalars-add-append-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-readscalars-add-append-direct.json --lean (Policy v7 Lean 4.36 with imported Statement.Verifier.Transcript)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a local fragment transcription of VerifierProgram/readScalars; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Statement.Verifier.Transcript with bind_pure/bind_assoc_frag proved for the full upstream VerifierProgram inductive and the readScalars_succ equation. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the program equality for readScalars (n + m) inside the VerifierProgram monad; no claim about absorbed values, sponge behavior, or verifier soundness. The proof shape was checked with local Lean 4.34 against a stub replicating the upstream inductive and Monad; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}
