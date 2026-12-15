@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Statement.RandomPermutation"
+  ],
+  "theorem": "Contribution.inverseLookup_eq_forwardLookup_map_swap",
+  "source": "/-! # `inverseLookup` swap law via direct Statement.RandomPermutation import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/RandomPermutation.lean` (`forwardLookup`, `inverseLookup`,\n`PermutationEdges`), imported via the pinned `Statement.RandomPermutation`\nmodule.\n\nInverting the lazy permutation edge log equals forward lookup on the edges with\nevery pair swapped.\n-/\n\nnamespace Contribution\n\nopen Common\n\ntheorem inverseLookup_eq_forwardLookup_map_swap {S : Type} [DecidableEq S]\n    (E : List (S × S)) (y : S) :\n    inverseLookup E y = forwardLookup (E.map Prod.swap) y := by\n  induction E with\n  | nil => rfl\n  | cons e E ih =>\n    obtain ⟨a, b⟩ := e\n    show inverseLookup ((a, b) :: E) y\n      = forwardLookup ((b, a) :: E.map Prod.swap) y\n    by_cases h : b = y\n    · simp only [inverseLookup, forwardLookup, h, ↓reduceIte]\n    · simp only [inverseLookup, forwardLookup, h, ↓reduceIte]\n      exact ih\n\nend Contribution\n",
+  "dependencies": []
+}

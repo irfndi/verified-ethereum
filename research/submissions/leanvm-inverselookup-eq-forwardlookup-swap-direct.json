@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "inverseLookup equals forwardLookup on swapped edges (direct Statement.RandomPermutation import)",
+  "claim": "Directly over the pinned upstream module Statement.RandomPermutation (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/RandomPermutation.lean L39-L49, Common.PermutationEdges/forwardLookup/inverseLookup), imported directly: for every edge list E and key y, inverseLookup E y = forwardLookup (E.map Prod.swap) y. Inverting the lazy permutation edge log is forward lookup on the swapped edges. The root statement reaches the upstream declarations forwardLookup and inverseLookup.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for inverseLookup_eq_forwardLookup_map_swap / inverseLookup swap found no matching statement; GitHub code search for the theorem name on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree defines both lookups but states no swap-law theorem. This version imports Statement.RandomPermutation directly instead of transcribing both lookup functions.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/RandomPermutation.lean @ b813e679: forwardLookup (L43-L45), inverseLookup (L47-L49), PermutationEdges (L39)",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM Statement/RandomPermutation.lean: lazy permutation oracle/edges",
+      "relationship": "The same edge log drives permutationOracleSpec; this contribution relates its two lookup directions by edge swap."
+    }
+  ],
+  "research_direction": "Lazy permutation edge-log algebra: inverse lookup equals forward lookup on swapped edges (leanVM verifier/Fiat-Shamir permutation modeling).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for inverseLookup swap laws (0 hits), GitHub code search for inverseLookup_eq_forwardLookup_map_swap on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for the swap law (none). Proof originally developed against a verbatim local transcription of both lookup functions; converted to direct import of Statement.RandomPermutation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-inverselookup-eq-forwardlookup-swap-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-inverselookup-eq-forwardlookup-swap-direct.json --lean (Policy v7 Lean 4.36 with imported Statement.RandomPermutation)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a verbatim local transcription of forwardLookup/inverseLookup; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Statement.RandomPermutation with the theorem stated over the upstream Common.forwardLookup/inverseLookup. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the edge-list swap identity for the two pure lookup functions at the pinned leanVM commit; no claim about the probabilistic lazy-permutation oracle or soundness. Proof shape was checked with local Lean 4.34 against a faithful stub; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}
