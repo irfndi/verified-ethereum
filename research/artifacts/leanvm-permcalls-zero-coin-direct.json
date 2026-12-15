@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Common.HashOracle"
+  ],
+  "theorem": "Contribution.permCallsH_eq_zero_iff",
+  "source": "/-! # `permCallsH` zero-cost characterization via direct Common.HashOracle import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/common/Common/HashOracle.lean` (`KSpecH`, `Common.permCallsH`),\nimported via the pinned `Common.HashOracle` module.\n\nThe zero-cost queries of the hash-oracle model are exactly the coin queries;\nthe hash arm is positive by its + 1 and the permutation arm is exactly 1.\n-/\n\nnamespace Contribution\n\nopen Common LeanVM.Semantics\n\ntheorem permCallsH_coin (n : Nat) : permCallsH (.inl n : KSpecH.Domain) = 0 := rfl\n\ntheorem permCallsH_hash (m : List UInt8) :\n    permCallsH (.inr (.inl m) : KSpecH.Domain) = m.length / 136 + 1 := rfl\n\ntheorem permCallsH_perm (q : (permutationOracleSpec KeccakState).Domain) :\n    permCallsH (.inr (.inr q) : KSpecH.Domain) = 1 := rfl\n\ntheorem permCallsH_eq_zero_iff (d : KSpecH.Domain) :\n    permCallsH d = 0 ↔ ∃ n : Nat, d = .inl n := by\n  cases d with\n  | inl n => exact ⟨fun _ => ⟨n, rfl⟩, fun _ => rfl⟩\n  | inr d =>\n    cases d with\n    | inl m =>\n      constructor\n      · intro h\n        exact absurd h (by simp [permCallsH])\n      · rintro ⟨n, hn⟩\n        cases hn\n    | inr q =>\n      constructor\n      · intro h\n        rw [permCallsH_perm] at h\n        exact absurd h (by decide)\n      · rintro ⟨n, hn⟩\n        cases hn\n\nend Contribution\n",
+  "dependencies": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "permCallsH is zero exactly on coin queries (direct Common.HashOracle import)",
+  "claim": "Directly over the pinned upstream module Common.HashOracle (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/common/Common/HashOracle.lean L28-L35: KSpecH, Common.permCallsH), imported directly: for every domain query d : KSpecH.Domain, Common.permCallsH d = 0 ↔ ∃ n : Nat, d = .inl n. The zero-cost queries of the hash-oracle model are exactly the coin queries; the hash arm is positive by its + 1 and the permutation arm is exactly 1. The root statement reaches the upstream declaration Common.permCallsH.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for permCallsH_eq_zero_iff / permCallsH zero found no matching statement; GitHub code search for permCallsH_eq_zero_iff on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree defines permCallsH but states no zero-characterization theorem for it. This version imports Common.HashOracle directly instead of transcribing the KSpecH domain sum and permCallsH.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/common/Common/HashOracle.lean @ b813e679: KSpecH (L28), permCallsH (L32-L35)",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM formal/common/Common/HashOracle.lean: permCallsH cost model",
+      "relationship": "The definition assigns 0 to coin queries, floor(n/136)+1 to hash queries, and 1 to permutation queries; this contribution proves that exactly the coin arm is zero."
+    }
+  ],
+  "research_direction": "Hash-oracle cost model conformance for leanVM Common: zero-cost query characterization for permCallsH.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for permCallsH_eq_zero_iff (0 hits), GitHub code search for permCallsH_eq_zero_iff on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for a zero-characterization of permCallsH (none). Proof originally developed against a verbatim local transcription of the domain sum/permCallsH; converted to direct import of Common.HashOracle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-permcalls-zero-coin-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-permcalls-zero-coin-direct.json --lean (Policy v7 Lean 4.36 with imported Common.HashOracle)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a verbatim local transcription of KSpecH domains and permCallsH; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Common.HashOracle with the theorem stated over upstream Common.permCallsH. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the zero-cost characterization for the pinned Common.permCallsH definition; no claim about the probabilistic hash-oracle implementation or protocol soundness. Proof shape was checked with local Lean 4.34 against a faithful stub; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}
