@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Common.Lanes",
+    "Statement.Keccak",
+    "Mathlib.Tactic"
+  ],
+  "theorem": "Contribution.lanesBytes_take",
+  "source": "/-! # leanVM `lanesBytes` prefix (take) law via direct upstream import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/common/Common/Lanes.lean` (`LeanVM.Rpm.lanesBytes`) and\n`formal/Statement/Keccak.lean` (`wordBytes`), imported via `Common.Lanes` and\n`Statement.Keccak`.\n\nFor every lane list `l` and count `i`, the first `i` lanes serialize to the first\n`8 * i` bytes: `(lanesBytes l).take (8 * i) = lanesBytes (l.take i)`.\n-/\n\nnamespace Contribution\n\nopen LeanVM.Rpm LeanVM.Protocol.KeccakHash\n\ntheorem lanesBytes_take (l : List UInt64) (i : Nat) :\n    (lanesBytes l).take (8 * i) = lanesBytes (l.take i) := by\n  induction l generalizing i with\n  | nil => simp [lanesBytes]\n  | cons a l ih =>\n    cases i with\n    | zero => simp [lanesBytes]\n    | succ k =>\n      have hlen : (wordBytes a).length = 8 := wordBytes_len a\n      have hsub : 8 * (k + 1) - (wordBytes a).length = 8 * k := by\n        rw [hlen]; omega\n      simp only [lanesBytes_cons, List.take_succ_cons]\n      rw [List.take_append, hsub, ih]\n      congr 1\n      exact List.take_of_length_le (by rw [hlen]; omega)\n\nend Contribution\n",
+  "dependencies": []
+}
