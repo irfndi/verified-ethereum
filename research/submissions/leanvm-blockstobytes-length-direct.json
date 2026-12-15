@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "blocksToBytes length is 136 bytes per block (direct Common.Defs import)",
+  "claim": "Directly over the pinned upstream module Common.Defs (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/common/Common/Defs.lean L86,L104,L120: Common.KBlock, KBlock.toBytes, blocksToBytes), imported directly: for every block list β, (Common.blocksToBytes β).length = 136 * β.length. Serialising a list of 136-byte Keccak blocks takes 136 bytes per block. The root statement reaches the upstream declaration Common.blocksToBytes.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for blocksToBytes_length found no matching statement; GitHub code search for blocksToBytes_length on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat, local grep load-bearing); pinned upstream tree defines KBlock.toBytes/blocksToBytes but states no byte-length theorem for blocksToBytes. This version imports Common.Defs directly instead of transcribing the block/vector codecs.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/common/Common/Defs.lean @ b813e679: KBlock (L86), KBlock.toBytes (L104), blocksToBytes (L120)",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM formal/common/Common/Defs.lean: keccakPadBytes / toBlocks",
+      "relationship": "Uses the same 136-byte KBlock layout; this contribution proves the byte count of serialising a block list."
+    }
+  ],
+  "research_direction": "Keccak block wire serialization conformance for leanVM Common: byte length of blocksToBytes over the pinned block type.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for blocksToBytes_length (0 hits), GitHub code search for blocksToBytes_length on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for a blocksToBytes length theorem (none). Proof originally developed against a verbatim local transcription of KBlock/blocksToBytes; converted to direct import of Common.Defs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-blockstobytes-length-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-blockstobytes-length-direct.json --lean (Policy v7 Lean 4.36 with imported Common.Defs)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a verbatim local transcription of KBlock/blocksToBytes; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Common.Defs with the theorem stated over upstream Common.blocksToBytes. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the list length identity for the pinned Common.blocksToBytes/KBlock.toBytes definitions; no claim about block splitting/reassembly, padding, or hash security. Proof shape was checked with local Lean 4.34 against a faithful stub; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}

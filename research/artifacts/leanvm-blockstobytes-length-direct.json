@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Common.Defs"
+  ],
+  "theorem": "Contribution.blocksToBytes_length",
+  "source": "/-! # `blocksToBytes` byte length via direct Common.Defs import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/common/Common/Defs.lean` (`Common.KBlock`, `KBlock.toBytes`,\n`Common.blocksToBytes`), imported via the pinned `Common.Defs` module.\n\nSerialising a list of 136-byte Keccak blocks takes exactly 136 bytes per block.\n-/\n\nnamespace Contribution\n\nopen Common\n\ntheorem kblock_toBytes_length (B : KBlock) : (KBlock.toBytes B).length = 136 := by\n  simp [KBlock.toBytes]\n\ntheorem blocksToBytes_length (β : List KBlock) :\n    (blocksToBytes β).length = 136 * β.length := by\n  induction β with\n  | nil => simp [blocksToBytes]\n  | cons B β ih =>\n    have hcons : blocksToBytes (B :: β) = KBlock.toBytes B ++ blocksToBytes β := rfl\n    rw [hcons, List.length_append, kblock_toBytes_length, ih]\n    simp only [List.length_cons]\n    omega\n\nend Contribution\n",
+  "dependencies": []
+}
