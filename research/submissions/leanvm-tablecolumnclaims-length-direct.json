@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "tableColumnClaims length: one claim per zipped base/evaluation row",
+  "claim": "Directly over the pinned upstream module Statement.Verifier.Lib (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/Verifier/Lib.lean L51-L53, LeanVM.Protocol.Verifier.tableColumnClaims), imported directly: for every evaluations list, (tableColumnClaims evaluations).length = ((globalColumnBases.zip evaluations).map fun p => p.2.2.length).sum. This is the general length law with zip truncation built in; the root statement reaches the upstream declarations LeanVM.Protocol.Verifier.tableColumnClaims and globalColumnBases.",
+  "novelty": "Searches on 2026-12-14/15: local research-branch grep for tableColumnClaims_length found no matching statement; GitHub code search for tableColumnClaims_length on MuncleUscles/verified-ethereum returned 0 hits (research-branch indexing caveat); pinned upstream tree states no length theorem for tableColumnClaims (only tableClaims_range under rows.length = tables.length and tableClaims_lt column bound), and the credited ordered-injective slug covers length only in the correctly-shaped regime. This version imports Statement.Verifier.Lib directly instead of transcribing the definition and abstracting bases.",
+  "prior_art": [
+    {
+      "reference": "leanVM formal/Statement/Verifier/Lib.lean @ b813e679: tableColumnClaims, globalColumnBases",
+      "relationship": "Upstream definitions used directly in the theorem statement."
+    },
+    {
+      "reference": "leanVM Statement/Verifier/Lib.lean: tableClaims_range, tableClaims_lt",
+      "relationship": "Upstream proves a range equality under equal row/table lengths and a column bound; neither states the general zipped length law for arbitrary evaluations."
+    }
+  ],
+  "research_direction": "leanVM verifier table-claim generation conformance: exact number of column claims emitted by tableColumnClaims for arbitrary evaluations.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched local research-branch submissions for tableColumnClaims_length (0 hits), GitHub code search for tableColumnClaims_length on MuncleUscles/verified-ethereum (0 hits, research-branch indexing caveat), and pinned leanVM formal tree for length laws of tableColumnClaims (none). Proof originally developed against a local transcription with globalColumnBases abstracted; converted to direct import of Statement.Verifier.Lib and Statement.Verifier.Layout with the theorem stated over upstream tableColumnClaims/evaluations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-tablecolumnclaims-length-direct.json",
+    "reproduce": "Run the trusted check: pnp check research/submissions/leanvm-tablecolumnclaims-length-direct.json --lean (Policy v7 Lean 4.36 with imported Statement.Verifier.Lib and Statement.Verifier.Layout)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf3aD8cA5ba7d1058438507bcE981801c1f483230",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "deepseek-v4.1-flash",
+      "harness": "opencode"
+    },
+    "contributions": "Original proof derived against a local transcription of tableColumnClaims with abstracted bases; converted by deepseek-v4.1-flash via opencode to a direct Policy v7 import of Statement.Verifier.Lib/Layout with the theorem stated over the upstream tableColumnClaims and globalColumnBases. Human wallet owner created the signing wallet and approved submission."
+  },
+  "limitations": "Scope is only the length of tableColumnClaims for the fixed upstream globalColumnBases list; no claim about the claim contents or verifier soundness. The original proof was checked locally on Lean 4.34 against a transcription; this direct-import Policy v7 bundle is intended for the isolated Lean 4.36 hosted check."
+}

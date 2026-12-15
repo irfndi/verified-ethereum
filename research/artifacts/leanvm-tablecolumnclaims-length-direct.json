@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Statement.Verifier.Lib",
+    "Statement.Verifier.Layout",
+    "Mathlib.Tactic"
+  ],
+  "theorem": "Contribution.tableColumnClaims_length",
+  "source": "/-! # `tableColumnClaims` length law via direct Statement.Verifier.Lib import\n\nDirectly over `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Verifier/Lib.lean` (`tableColumnClaims`), with\n`globalColumnBases` and `ColumnClaim` from `Statement/Verifier/Layout.lean`,\nimported via `Statement.Verifier.Lib` and `Statement.Verifier.Layout`.\n\nThe number of column claims emitted is the sum, over the zipped base/evaluation\npairs, of the row widths — zip truncation included.\n-/\n\nnamespace Contribution\n\nopen LeanVM.Parameters LeanVM.Protocol.Verifier\n\ntheorem tableColumnClaims_length_aux :\n    ∀ pairs : List (Nat × List E × List E),\n      (pairs.flatMap fun (base, point, values) ↦\n        values.zipIdx.map fun (value, column) ↦\n          (⟨base + column, point, value⟩ : ColumnClaim)).length =\n        (pairs.map fun p ↦ p.2.2.length).sum\n  | [] => rfl\n  | (base, point, values) :: pairs => by\n    have ih := tableColumnClaims_length_aux pairs\n    simp only [List.flatMap_cons, List.map_cons, List.sum_cons, List.length_append,\n      List.length_map, List.length_zipIdx]\n    rw [ih]\n\ntheorem tableColumnClaims_length (evaluations : List (List E × List E)) :\n    (tableColumnClaims evaluations).length =\n      ((globalColumnBases.zip evaluations).map fun p ↦ p.2.2.length).sum := by\n  unfold tableColumnClaims\n  exact tableColumnClaims_length_aux (globalColumnBases.zip evaluations)\n\nend Contribution\n",
+  "dependencies": []
+}
